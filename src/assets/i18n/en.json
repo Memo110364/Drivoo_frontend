@@ -800,6 +800,7 @@
       "forgot": "Forgot your password?",
       "submit": "Sign in",
       "submitting": "Signing in…",
+      "integration_notice": "Sign in with your Drivoo account to finish connecting your {{name}} store. Drivoo accounts are created by the Drivoo team; if you don't have one yet,",
       "no_account": "No account yet?",
       "contact_us": "Talk to the Drivoo team"
     },

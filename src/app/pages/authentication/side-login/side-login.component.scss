@@ -36,6 +36,16 @@
   padding: 12px 14px;
 }
 
+.auth-notice {
+  background-color: rgba(93, 135, 255, 0.1);
+  color: #3d5fc4;
+  padding: 12px 14px;
+
+  a {
+    color: inherit;
+  }
+}
+
 .caps-hint {
   color: #c18700;
 }

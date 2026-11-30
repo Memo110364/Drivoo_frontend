@@ -71,7 +71,11 @@ export class FullComponent implements OnInit {
 
   @ViewChild('content', { static: true }) content!: MatSidenavContent;
   //get options from service
-  options = this.settings.getOptions();
+  // Always read the live options, so changes made from the header (theme, language/dir)
+  // aren't overwritten later by a stale copy when the sidenav state is saved.
+  get options(): AppSettings {
+    return this.settings.getOptions();
+  }
   private layoutChangesSubscription = Subscription.EMPTY;
   private isMobileScreen = false;
   private isContentWidthFixed = true;

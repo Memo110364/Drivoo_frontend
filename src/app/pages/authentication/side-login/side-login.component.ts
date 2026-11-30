@@ -9,7 +9,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MaterialModule } from 'src/app/material.module';
 import { CoreService, SUPPORTED_LANGUAGES } from 'src/app/services/core.service';
@@ -56,6 +56,7 @@ export class AppSideLoginComponent {
   private settings = inject(CoreService);
   private translate = inject(TranslateService);
   private routes = inject(Router);
+  private route = inject(ActivatedRoute);
   private service = inject(AuthService);
   private loadingService = inject(LoadingService);
 
@@ -66,6 +67,15 @@ export class AppSideLoginComponent {
   isSubmitting = signal(false);
   showPassword = signal(false);
   capsLockOn = signal(false);
+
+  /**
+   * Set when sign-in finishes connecting an integration started outside Drivoo (e.g. installing the Drivoo app
+   * from Shopify returns to /plugins/view/shopify/claim). Accounts are created by the team, so say so up front.
+   */
+  readonly integration = (() => {
+    const slug = /^\/plugins\/view\/([a-z0-9-]+)\/claim(?:[/?#]|$)/i.exec(this.returnUrl())?.[1];
+    return slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : null;
+  })();
 
   form = new FormGroup({
     uname: new FormControl('', [Validators.required, phoneOrEmail]),
@@ -124,7 +134,7 @@ export class AppSideLoginComponent {
         this.rememberIdentifier(identifier, !!remember);
         this.isSubmitting.set(false);
         this.loadingService.hide();
-        this.routes.navigate(['/']);
+        this.routes.navigateByUrl(this.returnUrl());
       },
       error: (error) => {
         this.isSubmitting.set(false);
@@ -132,6 +142,14 @@ export class AppSideLoginComponent {
         this.errorKey.set(this.messageFor(error?.status));
       },
     });
+  }
+
+  /** Where AuthGuard sent us from; only paths inside the app, never another origin. */
+  private returnUrl(): string {
+    const url = this.route.snapshot.queryParamMap.get('returnUrl');
+    return typeof url === 'string' && url.startsWith('/') && !url.startsWith('//') && !url.startsWith('/authentication')
+      ? url
+      : '/';
   }
 
   /** The identifier only — a password is never written to storage. */

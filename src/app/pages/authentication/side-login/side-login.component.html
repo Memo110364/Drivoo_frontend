@@ -26,6 +26,16 @@
           <h4 class="font-bold text-2xl">{{ 'auth.login.title' | translate }}</h4>
           <span class="block text-sm mt-2 text-muted">{{ 'auth.login.subtitle' | translate }}</span>
 
+          @if (integration) {
+            <div class="auth-notice rounded mt-6 flex items-start gap-8" role="status">
+              <i class="iconify f-s-18 d-flex shrink-0" data-icon="solar:info-circle-linear"></i>
+              <span class="f-s-13">
+                {{ 'auth.login.integration_notice' | translate: { name: integration } }}
+                <a href="tel:{{ 'auth.support_phone' | translate }}" class="font-semibold no-underline">{{ 'auth.login.contact_us' | translate }}</a>
+              </span>
+            </div>
+          }
+
           @if (errorKey()) {
             <div class="auth-error rounded mt-6 flex items-start gap-8" role="alert">
               <i class="iconify f-s-18 d-flex shrink-0" data-icon="solar:danger-triangle-linear"></i>

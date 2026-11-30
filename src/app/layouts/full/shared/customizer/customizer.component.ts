@@ -56,6 +56,7 @@ export class CustomizerComponent {
   }
 
   private emitOptions() {
+    this.options = this.settings.getOptions();
     this.optionsChange.emit(this.options);
   }
 }

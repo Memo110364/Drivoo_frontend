@@ -102,7 +102,9 @@ export class HeaderComponent {
     public dialog: MatDialog,
     private translate: TranslateService
   ) {
-    translate.setDefaultLang('ar');
+    // Show the flag of the language restored from the last visit, not always English.
+    this.selectedLanguage =
+      this.languages.find((l) => l.code === this.settings.getLanguage()) ?? this.languages[0];
   }
 
   options = this.settings.getOptions();
@@ -115,12 +117,15 @@ export class HeaderComponent {
   }
 
   changeLanguage(lang: any): void {
+    this.settings.setLanguage(lang.code); // saves the choice and updates <html lang/dir>
     this.translate.use(lang.code);
     this.selectedLanguage = lang;
+    this.options = this.settings.getOptions();
   }
 
   setlightDark(theme: string) {
-    this.options.theme = theme;
+    this.settings.setOptions({ theme }); // saves the choice
+    this.options = this.settings.getOptions();
     this.emitOptions();
   }
 

@@ -20,7 +20,8 @@ export class AuthGuard implements CanActivate {
     if (this.authService.getAccessToken() != null) {
       return true;
     } else {
-      this.routes.navigate(['/authentication/login']);
+      // Come back here after signing in (e.g. a link opened from an integration).
+      this.routes.navigate(['/authentication/login'], { queryParams: { returnUrl: state.url } });
       return false;
     }
   }
