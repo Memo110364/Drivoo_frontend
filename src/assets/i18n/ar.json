@@ -149,6 +149,17 @@
     "logout": "تسجيل الخروج"
   },
   "orders": {
+    "source_title": "المصدر",
+    "source": {
+      "all": "كل المنصات",
+      "manual": "دريفو",
+      "shopify": "شوبيفاي",
+      "amazon": "أمازون",
+      "easyorders": "إيزي أوردرز",
+      "woocommerce": "ووكومرس",
+      "jumia": "جوميا",
+      "noon": "نون"
+    },
     "annotation": {
       "this_order_is_not_editable": "هذا الطلب لا يمكن تعديله"
     },

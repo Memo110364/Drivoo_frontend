@@ -31,7 +31,8 @@ export class OrderList {
     public city: city = {id: 0, city_name: '', default_price: 0},
     public Exchange: string|null = null,
     public status_color: status_color = {color: '', text_color: '', class_name: ''},
-    public completed: boolean = false
+    public completed: boolean = false,
+    public source?: string|null
 
   ) {}
 }

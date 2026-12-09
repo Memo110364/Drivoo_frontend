@@ -149,6 +149,17 @@
     "logout": "Logout"
   },
   "orders": {
+    "source_title": "Source",
+    "source": {
+      "all": "All platforms",
+      "manual": "Drivoo",
+      "shopify": "Shopify",
+      "amazon": "Amazon",
+      "easyorders": "EasyOrders",
+      "woocommerce": "WooCommerce",
+      "jumia": "Jumia",
+      "noon": "Noon"
+    },
     "annotation": {
       "this_order_is_not_editable": "This order is not editable"
     },

@@ -12,8 +12,8 @@ export class OrderService {
   private httpClient = inject(HttpClient);
   constructor(private api:OrderApiService ) {}
 
-  public getInvoiceList(page: number = 1, limit: number = 10,statusFilter: string[]=[],searchQuery:string=""): Observable<any> {
-    return this.api.getAllOrders(page, limit,statusFilter,searchQuery);
+  public getInvoiceList(page: number = 1, limit: number = 10,statusFilter: string[]=[],searchQuery:string="",source:string=""): Observable<any> {
+    return this.api.getAllOrders(page, limit,statusFilter,searchQuery,source);
   }
   public getOrderStatusCount(status:string[]): Observable<any> {
     return this.api.getOrderStatusCount(status);

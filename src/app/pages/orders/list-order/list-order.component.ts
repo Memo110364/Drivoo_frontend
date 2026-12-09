@@ -42,11 +42,14 @@ export class OrdersListComponent implements AfterViewInit {
   statusCount = signal<any>({"pending":0,"failed":0,"delivered":0,"shipped":0,"all":0});
   allInvoices = signal<OrderList[]>([]);
   searchQuery = signal<string>('');
+  sourceFilter = signal<string>('');
+  sources: string[] = ['manual', 'shopify', 'amazon', 'easyorders', 'woocommerce', 'jumia', 'noon'];
   displayedColumns: string[] = [
     'id',
     'Name',
     'Phone',
     'City',
+    'source',
     'status',
     'action',
   ];
@@ -113,7 +116,7 @@ export class OrdersListComponent implements AfterViewInit {
         break;
     }
     this.isLoading.set(true);
-    this.orderService.getInvoiceList(page, pageSize,statusFilter).subscribe((res) => {
+    this.orderService.getInvoiceList(page, pageSize,statusFilter,'',this.sourceFilter()).subscribe((res) => {
       this.allInvoices.set(res.data);
       this.paginator.length = res.recordsFiltered;
       this.invoiceList = new MatTableDataSource(this.allInvoices());
@@ -122,6 +125,11 @@ export class OrdersListComponent implements AfterViewInit {
         this.showSnackbar(this.translateService.instant('system_messages.no_orders'));
       }
     });
+  }
+  filterBySource(source: string): void {
+    this.sourceFilter.set(source);
+    this.paginator.pageIndex = 0;
+    this.loadOrders(1, this.paginator.pageSize);
   }
   filter(filterValue: string): void {
     if(filterValue.length>=3){

@@ -11,13 +11,16 @@ export class OrderService extends BaseService {
         super();
     }
 
-    getAllOrders(page: number = 1, limit: number = 10,statusFilter:string[],searchQuery:string): Observable<any> {
+    getAllOrders(page: number = 1, limit: number = 10,statusFilter:string[],searchQuery:string,source:string=''): Observable<any> {
         let query=``;
         if(statusFilter.length>0){
             query+=`&statusFilter=${statusFilter.join(',')}`;
         }
         if(searchQuery){
             query+=`&searchQuery=${searchQuery}`;
+        }
+        if(source){
+            query+=`&source=${encodeURIComponent(source)}`;
         }
         return this.http.get(this.baseUrl + `orders?page=${page}&limit=${limit}${query}`);
     }
