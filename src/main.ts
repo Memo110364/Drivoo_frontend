@@ -6,7 +6,8 @@ initFederation({
   //'jumia': 'http://localhost:4202/remoteEntry.json',
   'jumia': 'https://widget.drivoo.co/jumia/remoteEntry.json?v=1',
   //'shopify': 'http://localhost:4203/remoteEntry.json'
-  'shopify': 'https://widget.drivoo.co/shopify/remoteEntry.json?v=1'
+  'shopify': 'https://widget.drivoo.co/shopify/remoteEntry.json?v=1',
+  'woocommerce': 'https://widget.drivoo.co/woocommerce/remoteEntry.json?v=1',
 }, {
   hostRemoteEntry: { url: "./remoteEntry.json" }
 })
