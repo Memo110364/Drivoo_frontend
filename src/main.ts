@@ -10,7 +10,7 @@ initFederation({
   'woocommerce': 'https://widget.drivoo.co/woocommerce/remoteEntry.json?v=1',
   // API channel (widgets/api_channel). Uncomment the production line once dist/api_channel/browser is deployed to
   // widget.drivoo.co/api_channel/: a remote that cannot be fetched breaks loading the others.
-  //'api-channel': 'http://localhost:4205/remoteEntry.json',
+  // 'api-channel': 'http://localhost:4205/remoteEntry.json',
   'api-channel': 'https://widget.drivoo.co/api_channel/remoteEntry.json?v=1',
 }, {
   hostRemoteEntry: { url: "./remoteEntry.json" }
