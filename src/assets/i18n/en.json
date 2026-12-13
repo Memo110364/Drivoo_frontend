@@ -158,6 +158,7 @@
       "easyorders": "EasyOrders",
       "woocommerce": "WooCommerce",
       "jumia": "Jumia",
+      "api": "API",
       "noon": "Noon"
     },
     "annotation": {

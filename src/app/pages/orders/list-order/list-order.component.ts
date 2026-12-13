@@ -43,7 +43,7 @@ export class OrdersListComponent implements AfterViewInit {
   allInvoices = signal<OrderList[]>([]);
   searchQuery = signal<string>('');
   sourceFilter = signal<string>('');
-  sources: string[] = ['manual', 'shopify', 'amazon', 'easyorders', 'woocommerce', 'jumia', 'noon'];
+  sources: string[] = ['manual', 'shopify', 'amazon', 'easyorders', 'woocommerce', 'jumia', 'noon', 'api'];
   displayedColumns: string[] = [
     'id',
     'Name',
