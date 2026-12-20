@@ -92,6 +92,7 @@ export class PluginCardComponent {
   }
 
   getDescription(): string {
+    return "";
     if (this.plugin().description) {
       return this.plugin().description!;
     }
@@ -112,6 +113,7 @@ export class PluginCardComponent {
   }
 
   getFeatures(): string[] {
+    return [];
     if (this.plugin().features && this.plugin().features!.length > 0) {
       return this.plugin().features!;
     }
