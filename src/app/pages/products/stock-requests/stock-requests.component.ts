@@ -6,9 +6,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MaterialModule } from 'src/app/material.module';
 import { TablerIconsModule } from 'angular-tabler-icons';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-import { StockRequestService, StockRequest } from 'src/app/services/api/stock-request.service';
+import { StockRequestService, StockRequest, STOCK_STATUS_KEYS } from 'src/app/services/api/stock-request.service';
 import { ProductService as ProductApiService } from 'src/app/services/api/product.service';
 import { StockRequestDetailsDialogComponent } from './stock-request-details-dialog/stock-request-details-dialog.component';
 import { NewStockRequestDialogComponent } from './new-stock-request-dialog/new-stock-request-dialog.component';
@@ -28,6 +28,8 @@ import { NewStockRequestDialogComponent } from './new-stock-request-dialog/new-s
   styleUrl: './stock-requests.component.scss'
 })
 export class StockRequestsComponent implements OnInit {
+  readonly statusKeys = STOCK_STATUS_KEYS;
+
   productId = signal<string | null>(null);
   product = signal<any | null>(null);
   stockRequests = signal<StockRequest[]>([]);
@@ -64,7 +66,8 @@ export class StockRequestsComponent implements OnInit {
     private stockRequestService: StockRequestService,
     private productApiService: ProductApiService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private translate: TranslateService
   ) {}
 
   ngOnInit(): void {
@@ -120,7 +123,7 @@ export class StockRequestsComponent implements OnInit {
     if (id) {
       this.router.navigate(['/products', id, 'stock-requests', 'create']);
     } else {
-      this.snackBar.open('يرجى اختيار منتج أولاً لإضافة وتوريد المخزون', 'إغلاق', { duration: 3500 });
+      this.snackBar.open(this.translate.instant('stock.choose_product_first'), this.translate.instant('stock.close'), { duration: 3500 });
       this.router.navigate(['/products']);
     }
   }

@@ -31,7 +31,7 @@ export class AppHorizontalSidebarComponent implements OnInit {
     media: MediaMatcher,
     changeDetectorRef: ChangeDetectorRef
   ) {
-    this.mobileQuery = media.matchMedia('(min-width: 1100px)');
+    this.mobileQuery = media.matchMedia('(min-width: 1024px)');
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this._mobileQueryListener);
   }

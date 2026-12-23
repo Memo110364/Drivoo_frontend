@@ -5,25 +5,25 @@
       <div class="d-flex align-items-center gap-2 m-b-4">
         <a routerLink="/products" class="text-muted d-flex align-items-center gap-1 hover-primary f-s-13">
           <i-tabler name="box" class="icon-16"></i-tabler>
-          المنتجات
+          {{ 'stock.products' | translate }}
         </a>
         <span class="text-muted">/</span>
         <a [routerLink]="['/products', productId(), 'stock-requests']" class="text-muted hover-primary f-s-13">
-          طلبات إضافة المخزون
+          {{ 'stock.requests' | translate }}
         </a>
         <span class="text-muted">/</span>
-        <span class="f-s-13 text-primary font-bold">طلب توريد مخزون جديد</span>
+        <span class="f-s-13 text-primary font-bold">{{ 'stock.new_request' | translate }}</span>
       </div>
-      <h3 class="f-s-24 f-w-600 m-b-4">طلب توريد وإضافة مخزون للمنتج</h3>
+      <h3 class="f-s-24 f-w-600 m-b-4">{{ 'stock.create_title' | translate }}</h3>
       <p class="text-muted m-b-0 f-s-14">
-        حدد عدد القطع المضافة لكل كود متغير (SKU) لتحديث المخزون بدقة في المستودع.
+        {{ 'stock.create_subtitle' | translate }}
       </p>
     </div>
 
     <div class="d-flex align-items-center gap-2">
       <button mat-stroked-button color="secondary" (click)="cancel()" type="button">
         <i-tabler name="arrow-back" class="icon-18 m-r-4"></i-tabler>
-        إلغاء والعودة
+        {{ 'stock.cancel_back' | translate }}
       </button>
       <button
         mat-flat-button
@@ -37,7 +37,7 @@
         } @else {
           <i-tabler name="check" class="icon-18 m-r-4"></i-tabler>
         }
-        إرسال طلب التوريد (+{{ totalQuantityToAdd() }} قطعة)
+        {{ 'stock.send_request' | translate: { count: totalQuantityToAdd() } }}
       </button>
     </div>
   </div>
@@ -45,7 +45,7 @@
   @if (isLoading()) {
     <div class="p-60 text-center">
       <mat-spinner diameter="44" class="m-auto m-b-16"></mat-spinner>
-      <span class="text-muted f-s-15">جاري جلب تفاصيل المنتج والـ SKUs...</span>
+      <span class="text-muted f-s-15">{{ 'stock.loading_product' | translate }}</span>
     </div>
   } @else {
     <!-- Product Info Banner -->
@@ -64,18 +64,18 @@
               <div>
                 <div class="d-flex align-items-center gap-2 flex-wrap m-b-4">
                   <h4 class="f-s-20 f-w-700 m-b-0 text-dark">
-                    {{ product()?.Name_AR || product()?.Name || product()?.name || 'المنتج #' + productId() }}
+                    {{ product()?.Name_AR || product()?.Name || product()?.name || ('stock.product_number' | translate: { id: productId() }) }}
                   </h4>
                   @if (product()?.code) {
-                    <span class="badge bg-light-secondary text-secondary f-s-12">كود: {{ product()?.code }}</span>
+                    <span class="badge bg-light-secondary text-secondary f-s-12">{{ 'stock.code' | translate: { code: product()?.code } }}</span>
                   }
                 </div>
                 <div class="d-flex align-items-center gap-3 text-muted f-s-13 flex-wrap">
-                  <span>إجمالي المخزون الحالي بالكامل: <strong class="text-dark font-bold">{{ product()?.stock ?? 0 }} قطعة</strong></span>
+                  <span>{{ 'stock.current_total_stock' | translate }} <strong class="text-dark font-bold">{{ 'stock.pieces' | translate: { count: product()?.stock ?? 0 } }}</strong></span>
                   <span>•</span>
-                  <span>سعر المنتج: <strong class="text-dark">{{ product()?.price ?? 0 }} ج.م</strong></span>
+                  <span>{{ 'stock.product_price' | translate }} <strong class="text-dark">{{ product()?.price ?? 0 }} {{ 'dashboard.currency' | translate }}</strong></span>
                   <span>•</span>
-                  <span>عدد متغيرات الـ SKUs: <strong class="text-primary font-bold">{{ stockItems().length }} كود</strong></span>
+                  <span>{{ 'stock.skus_number' | translate }} <strong class="text-primary font-bold">{{ stockItems().length }}</strong></span>
                 </div>
               </div>
             </div>
@@ -89,7 +89,7 @@
       <mat-card-header class="p-16 p-b-0">
         <mat-card-title class="f-s-16 f-w-600 d-flex align-items-center gap-2">
           <i-tabler name="truck-delivery" class="icon-20 text-primary"></i-tabler>
-          بيانات إذن الشحنة والمستودع
+          {{ 'stock.shipment_info' | translate }}
         </mat-card-title>
       </mat-card-header>
       <mat-card-content class="p-16">
@@ -97,10 +97,11 @@
           <!-- Depot / Warehouse -->
           <div class="col-lg-3 col-md-6">
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>المستودع المستلم *</mat-label>
+              <mat-label>{{ 'stock.receiving_warehouse' | translate }} *</mat-label>
               <mat-select [(ngModel)]="depot_name">
+                <mat-select-trigger>{{ selectedDepotLabelKey | translate }}</mat-select-trigger>
                 @for (d of depots; track d.id) {
-                  <mat-option [value]="d.name">{{ d.name }}</mat-option>
+                  <mat-option [value]="d.name">{{ d.labelKey | translate }}</mat-option>
                 }
               </mat-select>
               <i-tabler matPrefix name="building-warehouse" class="icon-18 text-muted m-r-8"></i-tabler>
@@ -110,8 +111,8 @@
           <!-- Supplier Name -->
           <div class="col-lg-3 col-md-6">
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>اسم المورد / المصنع (اختياري)</mat-label>
-              <input matInput [(ngModel)]="supplier_name" placeholder="مثال: مصنع النور للملابس" />
+              <mat-label>{{ 'stock.supplier_optional' | translate }}</mat-label>
+              <input matInput [(ngModel)]="supplier_name" [placeholder]="'stock.supplier_example' | translate" />
               <i-tabler matPrefix name="user-check" class="icon-18 text-muted m-r-8"></i-tabler>
             </mat-form-field>
           </div>
@@ -119,8 +120,8 @@
           <!-- Invoice / Reference -->
           <div class="col-lg-3 col-md-6">
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>رقم إذن التوريد / الفاتورة (اختياري)</mat-label>
-              <input matInput [(ngModel)]="invoice_ref" placeholder="مثال: INV-2026-081" />
+              <mat-label>{{ 'stock.invoice_optional' | translate }}</mat-label>
+              <input matInput [(ngModel)]="invoice_ref" [placeholder]="'stock.invoice_example' | translate" />
               <i-tabler matPrefix name="file-invoice" class="icon-18 text-muted m-r-8"></i-tabler>
             </mat-form-field>
           </div>
@@ -128,8 +129,8 @@
           <!-- Notes -->
           <div class="col-lg-3 col-md-6">
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>ملاحظات عامة على الطلب</mat-label>
-              <input matInput [(ngModel)]="notes" placeholder="أي تفاصيل أو ملاحظات خاصة بالشحنة" />
+              <mat-label>{{ 'stock.general_notes' | translate }}</mat-label>
+              <input matInput [(ngModel)]="notes" [placeholder]="'stock.general_notes_hint' | translate" />
               <i-tabler matPrefix name="notes" class="icon-18 text-muted m-r-8"></i-tabler>
             </mat-form-field>
           </div>
@@ -145,10 +146,10 @@
           <div>
             <h4 class="f-s-18 f-w-700 m-b-2 d-flex align-items-center gap-2">
               <i-tabler name="packages" class="icon-22 text-primary"></i-tabler>
-              قائمة خيارات المخزون وأكواد الـ SKUs
+              {{ 'stock.options_title' | translate }}
             </h4>
             <span class="text-muted f-s-13">
-              اكتب عدد القطع المراد إضافتها بجانب كل متغير.
+              {{ 'stock.options_hint' | translate }}
             </span>
           </div>
 
@@ -157,7 +158,7 @@
             <!-- Search within variants -->
             <div class="variant-search-wrap">
               <mat-form-field appearance="outline" class="density-compact search-compact">
-                <mat-label>بحث بالخيار أو الـ SKU...</mat-label>
+                <mat-label>{{ 'stock.search_options' | translate }}</mat-label>
                 <input matInput [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" />
                 <i-tabler matPrefix name="search" class="icon-16 text-muted m-r-4"></i-tabler>
               </mat-form-field>
@@ -165,33 +166,38 @@
 
             <!-- Bulk Fill Input & Button -->
             <div class="bulk-fill-wrap d-flex align-items-center gap-1 bg-light p-x-8 p-y-4 rounded border">
-              <span class="f-s-12 text-muted font-bold">تطبيق موحد:</span>
+              <span class="f-s-12 text-muted font-bold">{{ 'stock.bulk_label' | translate }}</span>
               <input
                 type="number"
                 min="0"
                 class="form-control form-control-sm text-center bulk-input"
-                placeholder="العدد"
+                [placeholder]="'stock.bulk_quantity' | translate"
                 [ngModel]="bulkQuantity()"
                 (ngModelChange)="bulkQuantity.set($event)"
               />
               <button mat-button class="btn-sm text-primary" (click)="applyBulkQuantity()" [disabled]="bulkQuantity() === null || bulkQuantity()! < 0">
-                تطبيق للكل
+                {{ 'stock.bulk_apply' | translate }}
               </button>
             </div>
 
             <!-- Reset Button -->
-            <button mat-stroked-button color="warn" class="btn-sm" (click)="resetAllQuantities()" matTooltip="تصفير كل القيم المكتوبة">
+            <button mat-stroked-button color="warn" class="btn-sm" (click)="resetAllQuantities()" [matTooltip]="'stock.reset_hint' | translate">
               <i-tabler name="rotate-2" class="icon-16 m-r-4"></i-tabler>
-              تصفير
+              {{ 'stock.reset' | translate }}
             </button>
           </div>
         </div>
 
         <!-- Stock Items List -->
-        @if (filteredStockItems().length === 0) {
+        @if (loadProblem(); as problem) {
+          <div class="p-40 text-center text-muted">
+            <i-tabler name="alert-circle" class="icon-36 m-b-8"></i-tabler>
+            <p class="m-b-0">{{ problem | translate }}</p>
+          </div>
+        } @else if (filteredStockItems().length === 0) {
           <div class="p-40 text-center text-muted">
             <i-tabler name="search-off" class="icon-36 m-b-8"></i-tabler>
-            <p class="m-b-0">لا توجد خيارات أو أكواد SKU تطابق بحثك "{{ searchQuery() }}"</p>
+            <p class="m-b-0">{{ 'stock.no_options' | translate: { query: searchQuery() } }}</p>
           </div>
         } @else {
           <div class="stock-items-grid">
@@ -213,7 +219,7 @@
                       <div>
                         <!-- Option Text (e.g. احمر - XL) -->
                         <h5 class="f-s-16 f-w-700 m-b-4 option-title text-dark">
-                          {{ item.option_name }}
+                          {{ item.option_name === defaultOption ? ('stock.default_option' | translate) : item.option_name }}
                         </h5>
 
                         <!-- SKU underneath Option -->
@@ -226,11 +232,11 @@
                           <!-- Current Stock Badge -->
                           @if (item.current_stock === 0) {
                             <span class="badge bg-light-error text-error f-s-11">
-                              المخزون الحالي: 0 (نفذ المخزون)
+                              {{ 'stock.current_stock_empty' | translate }}
                             </span>
                           } @else {
                             <span class="badge bg-light text-muted f-s-11">
-                              المخزون الحالي: <strong class="text-dark">{{ item.current_stock }} قطعة</strong>
+                              {{ 'stock.current_stock' | translate }} <strong class="text-dark">{{ 'stock.pieces' | translate: { count: item.current_stock } }}</strong>
                             </span>
                           }
                         </div>
@@ -241,7 +247,7 @@
                   <!-- Col 2: Quantity to Add Controller -->
                   <div class="col-lg-4 col-md-4">
                     <div class="">
-                      <span class="f-s-12 text-muted m-b-4 font-bold">عدد القطع المراد إضافتها:</span>
+                      <span class="f-s-12 text-muted m-b-4 font-bold">{{ 'stock.quantity_to_add' | translate }}</span>
                       <div class="qty-control-group d-flex align-items-center gap-1">
                         <button
                           mat-mini-fab
@@ -289,10 +295,10 @@
                     <div class="d-flex align-items-center justify-content-between justify-content-md-end gap-4">
                       <!-- Expected Stock Calculation -->
                       <div class="text-center text-md-end">
-                        <span class="f-s-12 text-muted d-block m-b-2">المخزون بعد الإضافة</span>
+                        <span class="f-s-12 text-muted d-block m-b-2">{{ 'stock.stock_after' | translate }}</span>
                         <div class="d-flex align-items-center justify-content-center justify-content-md-end gap-2">
                           <span class="f-s-18 f-w-700" [ngClass]="(item.quantity_to_add || 0) > 0 ? 'text-success' : 'text-dark'">
-                            {{ item.current_stock + (item.quantity_to_add || 0) }} قطعة
+                            {{ 'stock.pieces' | translate: { count: item.current_stock + (item.quantity_to_add || 0) } }}
                           </span>
                           @if ((item.quantity_to_add || 0) > 0) {
                             <span class="badge bg-light-success text-success font-bold f-s-12 p-x-8 p-y-4">
@@ -315,25 +321,25 @@
     <div class="sticky-bottom-bar bg-white p-16 rounded shadow-lg border d-flex align-items-center justify-content-between flex-wrap gap-3">
       <div class="d-flex align-items-center gap-3 flex-wrap">
         <div>
-          <span class="f-s-12 text-muted d-block">الـ SKUs المحددة للتوريد</span>
+          <span class="f-s-12 text-muted d-block">{{ 'stock.selected_skus' | translate }}</span>
           <strong class="f-s-16 text-dark">
-            {{ totalSkusSelected() }} <span class="f-s-13 text-muted">من أصل {{ stockItems().length }} خيارات</span>
+            {{ totalSkusSelected() }} <span class="f-s-13 text-muted">{{ 'stock.out_of' | translate: { count: stockItems().length } }}</span>
           </strong>
         </div>
 
         <div class="border-end h-100 d-none d-sm-block p-r-8"></div>
 
         <div>
-          <span class="f-s-12 text-muted d-block">إجمالي القطع المضافة</span>
+          <span class="f-s-12 text-muted d-block">{{ 'stock.total_added' | translate }}</span>
           <span class="badge bg-light-success text-success f-s-18 f-w-700 p-x-12 p-y-4">
-            + {{ totalQuantityToAdd() }} قطعة
+            + {{ 'stock.pieces' | translate: { count: totalQuantityToAdd() } }}
           </span>
         </div>
       </div>
 
       <div class="d-flex align-items-center gap-2">
         <button mat-stroked-button color="secondary" (click)="cancel()" type="button">
-          إلغاء والعودة
+          {{ 'stock.cancel_back' | translate }}
         </button>
 
         <button
@@ -346,10 +352,10 @@
         >
           @if (isSubmitting()) {
             <mat-spinner diameter="18" class="d-inline-block m-r-8"></mat-spinner>
-            جاري حفظ الطلب...
+            {{ 'stock.saving' | translate }}
           } @else {
             <i-tabler name="box-plus" class="icon-18 m-r-4"></i-tabler>
-            إرسال طلب إضافة المخزون (+{{ totalQuantityToAdd() }} قطعة)
+            {{ 'stock.send_request' | translate: { count: totalQuantityToAdd() } }}
           }
         </button>
       </div>

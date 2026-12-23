@@ -7,13 +7,13 @@
       </div>
       <div>
         <div class="d-flex align-items-center gap-2">
-          <h3 class="f-s-20 f-w-600 m-b-0">تفاصيل طلب إضافة المخزون</h3>
+          <h3 class="f-s-20 f-w-600 m-b-0">{{ 'stock.details_title' | translate }}</h3>
           <span class="badge bg-light-dark text-dark font-monospace f-s-13 font-bold">
             {{ request.request_code }}
           </span>
         </div>
         <p class="text-muted f-s-13 m-b-0 m-t-2">
-          تاريخ الطلب: {{ request.created_at | date:'yyyy/MM/dd - hh:mm a' }}
+          {{ 'stock.request_date' | translate }} {{ request.created_at | date:'yyyy/MM/dd - hh:mm a' }}
         </p>
       </div>
     </div>
@@ -21,10 +21,10 @@
     <div class="d-flex align-items-center gap-2">
       <span class="badge p-x-12 p-y-6 rounded-pill f-s-13 d-flex align-items-center" [ngClass]="getStatusClass(request.status)">
         <i-tabler [name]="getStatusIcon(request.status)" class="icon-16 m-r-4"></i-tabler>
-        {{ request.status_label || request.status }}
+        {{ statusKeys[request.status] ? (statusKeys[request.status] | translate) : (request.status_label || request.status) }}
       </span>
 
-      <button mat-icon-button (click)="close()" type="button" aria-label="Close dialog">
+      <button mat-icon-button (click)="close()" type="button" [attr.aria-label]="'stock.close' | translate">
         <i-tabler name="x" class="icon-20"></i-tabler>
       </button>
     </div>
@@ -43,7 +43,7 @@
           </div>
         }
         <div>
-          <span class="text-muted f-s-11 d-block">المنتج</span>
+          <span class="text-muted f-s-11 d-block">{{ 'stock.product' | translate }}</span>
           <strong class="f-s-14 text-dark">{{ request.product_name }}</strong>
         </div>
       </div>
@@ -52,7 +52,7 @@
     <!-- Depot Info -->
     <div class="col-md-4 col-sm-6">
       <div class="info-card p-12 rounded border bg-light h-100">
-        <span class="text-muted f-s-11 d-block">المستودع / المخزن المستلم</span>
+        <span class="text-muted f-s-11 d-block">{{ 'stock.receiving_warehouse' | translate }}</span>
         <div class="d-flex align-items-center gap-2 m-t-4">
           <i-tabler name="map-pin" class="icon-16 text-primary"></i-tabler>
           <strong class="f-s-14 text-dark">{{ request.depot_name }}</strong>
@@ -63,11 +63,11 @@
     <!-- Total Quantity -->
     <div class="col-md-4 col-sm-12">
       <div class="info-card p-12 rounded border bg-light-primary text-primary h-100">
-        <span class="text-muted f-s-11 d-block">إجمالي الكمية المضافة في هذا الطلب</span>
+        <span class="text-muted f-s-11 d-block">{{ 'stock.total_in_request' | translate }}</span>
         <div class="d-flex align-items-center gap-2 m-t-4">
           <i-tabler name="boxes" class="icon-20"></i-tabler>
-          <span class="f-s-20 font-bold">{{ request.total_quantity }} قطعة</span>
-          <span class="f-s-12 text-muted">({{ request.items.length }} أكواد SKU)</span>
+          <span class="f-s-20 font-bold">{{ 'stock.pieces' | translate: { count: request.total_quantity } }}</span>
+          <span class="f-s-12 text-muted">({{ 'stock.sku_count' | translate: { count: request.items.length } }})</span>
         </div>
       </div>
     </div>
@@ -79,13 +79,13 @@
           <div class="row g-2">
             @if (request.supplier_name) {
               <div class="col-sm-6">
-                <span class="text-muted f-s-12">المورد / جهة التوريد:</span>
+                <span class="text-muted f-s-12">{{ 'stock.supplier' | translate }}</span>
                 <span class="font-bold f-s-13 m-r-4">{{ request.supplier_name }}</span>
               </div>
             }
             @if (request.notes) {
               <div class="col-sm-6">
-                <span class="text-muted f-s-12">ملاحظات الطلب:</span>
+                <span class="text-muted f-s-12">{{ 'stock.request_notes' | translate }}</span>
                 <span class="f-s-13 text-dark m-r-4">{{ request.notes }}</span>
               </div>
             }
@@ -99,10 +99,10 @@
   <div class="d-flex align-items-center justify-content-between m-b-12">
     <div class="d-flex align-items-center gap-2">
       <i-tabler name="list-check" class="icon-20 text-primary"></i-tabler>
-      <h4 class="f-s-16 f-w-600 m-b-0">قائمة الـ SKUs والأعداد المضافة في هذا الطلب</h4>
+      <h4 class="f-s-16 f-w-600 m-b-0">{{ 'stock.request_skus' | translate }}</h4>
     </div>
     <span class="badge bg-light-secondary text-secondary f-s-12">
-      {{ request.items.length }} صنف / متغير
+      {{ 'stock.sku_count' | translate: { count: request.items.length } }}
     </span>
   </div>
 
@@ -112,14 +112,14 @@
       <thead class="bg-light">
         <tr>
           <th class="p-12 text-muted" style="width: 40px;">#</th>
-          <th class="p-12" style="min-width: 140px;">كود الـ SKU</th>
-          <th class="p-12" style="min-width: 180px;">اسم المتغير / الخصائص</th>
-          <th class="p-12 text-center" style="width: 140px;">الكمية المضافة</th>
+          <th class="p-12" style="min-width: 140px;">{{ 'stock.sku' | translate }}</th>
+          <th class="p-12" style="min-width: 180px;">{{ 'stock.variant' | translate }}</th>
+          <th class="p-12 text-center" style="width: 140px;">{{ 'stock.quantity_added' | translate }}</th>
           @if (request.items[0]?.previous_stock !== undefined) {
-            <th class="p-12 text-center" style="width: 120px;">المخزون السابق</th>
-            <th class="p-12 text-center" style="width: 120px;">المخزون بعد الإضافة</th>
+            <th class="p-12 text-center" style="width: 120px;">{{ 'stock.previous_stock' | translate }}</th>
+            <th class="p-12 text-center" style="width: 120px;">{{ 'stock.stock_after' | translate }}</th>
           }
-          <th class="p-12" style="min-width: 140px;">الملاحظات</th>
+          <th class="p-12" style="min-width: 140px;">{{ 'stock.notes' | translate }}</th>
         </tr>
       </thead>
       <tbody>
@@ -139,7 +139,7 @@
             </td>
             <td class="p-12 text-center">
               <span class="badge bg-light-success text-success font-bold f-s-15 p-x-12 p-y-6">
-                + {{ item.quantity }} قطعة
+                + {{ 'stock.pieces' | translate: { count: item.quantity } }}
               </span>
             </td>
             @if (item.previous_stock !== undefined) {
@@ -158,9 +158,9 @@
       </tbody>
       <tfoot class="bg-light border-top">
         <tr>
-          <td colspan="3" class="p-12 font-bold text-end">الإجمالي الكلي للقطع المضافة:</td>
+          <td colspan="3" class="p-12 font-bold text-end">{{ 'stock.grand_total' | translate }}</td>
           <td class="p-12 text-center">
-            <strong class="text-success f-s-16 font-bold">+ {{ request.total_quantity }} قطعة</strong>
+            <strong class="text-success f-s-16 font-bold">+ {{ 'stock.pieces' | translate: { count: request.total_quantity } }}</strong>
           </td>
           @if (request.items[0]?.previous_stock !== undefined) {
             <td colspan="3"></td>
@@ -176,11 +176,11 @@
   <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-2 border-top">
     <button mat-stroked-button color="primary" (click)="print()" type="button">
       <i-tabler name="printer" class="icon-18 m-r-4"></i-tabler>
-      طباعة الطلب
+      {{ 'stock.print' | translate }}
     </button>
 
     <button mat-flat-button color="primary" (click)="close()" type="button">
-      إغلاق
+      {{ 'stock.close' | translate }}
     </button>
   </div>
 </div>

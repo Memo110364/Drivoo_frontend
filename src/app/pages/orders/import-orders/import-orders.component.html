@@ -101,13 +101,13 @@
       <div class="d-flex align-items-center gap-2">
         @if (isCheckingStock()) {
           <mat-spinner diameter="20" color="primary"></mat-spinner>
-          <span class="f-s-14 f-w-500">جاري فحص المخزون والمنتجات في الخادم...</span>
+          <span class="f-s-14 f-w-500">{{ 'stock.inspector.checking' | translate }}</span>
         } @else {
           <i-tabler
             [name]="stockApiStatus() === 'success' ? 'circle-check' : 'info-circle'"
             class="icon-20"
           ></i-tabler>
-          <span class="f-s-14 f-w-500">{{ stockApiMessage() }}</span>
+          <span class="f-s-14 f-w-500">{{ stockApiMessage() | translate }}</span>
         }
       </div>
 
@@ -120,7 +120,7 @@
           type="button"
         >
           <i-tabler name="boxes" class="icon-16 m-r-4"></i-tabler>
-          {{ showStockInspector() ? 'إخفاء لوحة المخزون' : 'عرض تفاصيل المخزون (' + skuList.length + ' كود)' }}
+          {{ (showStockInspector() ? 'stock.inspector.hide' : 'stock.inspector.show') | translate: { count: skuList.length } }}
         </button>
       </div>
     </div>
@@ -132,21 +132,21 @@
       <mat-card-header class="p-16 bg-light-primary d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-2">
           <i-tabler name="building-warehouse" class="icon-20 text-primary"></i-tabler>
-          <h4 class="f-s-16 f-w-600 m-b-0 text-primary">لوحة مراقبة مخزون المنتجات (SKUs)</h4>
+          <h4 class="f-s-16 f-w-600 m-b-0 text-primary">{{ 'stock.inspector.title' | translate }}</h4>
         </div>
-        <span class="f-s-12 text-muted">يتم التحديث التلقائي مع كل تعديل أو إضافة منتج جديد</span>
+        <span class="f-s-12 text-muted">{{ 'stock.inspector.subtitle' | translate }}</span>
       </mat-card-header>
       <mat-card-content class="p-16">
         <div class="table-responsive">
           <table class="table table-bordered table-sm v-middle m-b-0">
             <thead class="bg-light">
               <tr>
-                <th class="p-8">المنتج</th>
-                <th class="p-8">كود SKU</th>
-                <th class="p-8">المتوفر بالمخزن</th>
-                <th class="p-8">إجمالي المطلوب في الطلبات</th>
-                <th class="p-8">المتبقي بالمخزن</th>
-                <th class="p-8">الحالة</th>
+                <th class="p-8">{{ 'stock.product' | translate }}</th>
+                <th class="p-8">{{ 'stock.sku' | translate }}</th>
+                <th class="p-8">{{ 'stock.inspector.available' | translate }}</th>
+                <th class="p-8">{{ 'stock.inspector.required' | translate }}</th>
+                <th class="p-8">{{ 'stock.inspector.remaining' | translate }}</th>
+                <th class="p-8">{{ 'stock.status_label' | translate }}</th>
               </tr>
             </thead>
             <tbody>
@@ -159,7 +159,7 @@
                         <img [src]="item.image" alt="Product" class="rounded product-thumb-sm" />
                       }
                       <div>
-                        <div class="font-bold f-s-13">{{ item.name || 'منتج' }}</div>
+                        <div class="font-bold f-s-13">{{ item.name || ('stock.product' | translate) }}</div>
                         @if (item.variantSku) {
                           <div class="text-muted f-s-11">{{ item.variantSku }}</div>
                         }
@@ -178,7 +178,7 @@
                         (change)="updateWarehouseStock(item.sku, $any($event.target).value)"
                         min="0"
                       />
-                      <span class="f-s-11 text-muted">قطعة</span>
+                      <span class="f-s-11 text-muted">{{ 'stock.inspector.unit' | translate }}</span>
                     </div>
                   </td>
                   <td class="p-8 font-bold">{{ c.totalConsumed }}</td>
@@ -196,18 +196,18 @@
                   </td>
                   <td class="p-8">
                     @if (c.warehouseStock <= 0) {
-                      <span class="badge bg-light-error text-error">نفذ المخزون تماماً</span>
+                      <span class="badge bg-light-error text-error">{{ 'stock.out_of_stock' | translate }}</span>
                     } @else if (c.isDeficit) {
                       <span class="badge bg-light-error text-error">
-                        ⚠️ عجز بالمخزون (نقص {{ -c.remaining }})
+                        ⚠️ {{ 'stock.inspector.deficit' | translate: { count: -c.remaining } }}
                       </span>
                     } @else if (c.remaining === 0) {
                       <span class="badge bg-light-warning text-warning">
-                        مستهلك بالكامل
+                        {{ 'stock.inspector.fully_used' | translate }}
                       </span>
                     } @else {
                       <span class="badge bg-light-success text-success">
-                        ✓ متوفر وكافٍ
+                        ✓ {{ 'stock.inspector.enough' | translate }}
                       </span>
                     }
                   </td>

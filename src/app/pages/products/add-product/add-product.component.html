@@ -3,9 +3,9 @@
     <div class="row">
       <div class="col-lg-8">
         <mat-card class="cardWithShadow b-1 rounded p-30">
-          <h4 Ctitle>General</h4>
+          <h4 Ctitle>{{ 'product_form.general' | translate }}</h4>
           <mat-label class="f-s-14 f-w-600 m-b-8 d-block m-t-20"
-            >Product Name <span class="text-error">*</span></mat-label
+            >{{ 'product_form.name' | translate }} <span class="text-error">*</span></mat-label
           >
           <mat-form-field
             appearance="outline"
@@ -15,33 +15,33 @@
             <input
               type="text"
               matInput
-              placeholder="Product name"
+              [placeholder]="'product_form.name' | translate"
               formControlName="Name"
             />
 
             <mat-hint class="f-s-12"
-              >A product name is required and recommended to be unique.
+              >{{ 'product_form.name_hint' | translate }}
             </mat-hint>
           </mat-form-field>
 
-          <div class="f-s-14 f-w-600 m-b-8 d-block m-t-20">Description</div>
+          <div class="f-s-14 f-w-600 m-b-8 d-block m-t-20">{{ 'product_form.description' | translate }}</div>
           <div class="NgxEditor__Wrapper">
             <ngx-editor-menu [editor]="editor" [toolbar]="toolbar" class="">
             </ngx-editor-menu>
             <ngx-editor
               [editor]="editor"
               [disabled]="false"
-              [placeholder]="'Type here...'"
+              [placeholder]="'product_form.type_here' | translate"
               formControlName="Description"
               class="b-t-1"
             ></ngx-editor>
           </div>
           <div class="f-s-12 m-t-2">
-            Set a description to the product for better visibility.
+            {{ 'product_form.description_hint' | translate }}
           </div>
         </mat-card>
         <mat-card class="cardWithShadow b-1 rounded p-30">
-          <h4 Ctitle class="m-b-24">Media</h4>
+          <h4 Ctitle class="m-b-24">{{ 'product_form.media' | translate }}</h4>
           <div
             class="custom-dropzone dropzone-box mt-2"
             ngx-dropzone
@@ -59,11 +59,10 @@
                   width="80"
                   class="upload-icon m-b-16"
                 />
-                <p class="headline">Drop or select file</p>
+                <p class="headline">{{ 'product_form.drop_title' | translate }}</p>
                 <p class="subtext f-s-14">
-                  Drop files here or click to
-                  <span class="browse-link text-primary">browse</span> through
-                  your machine.
+                  {{ 'product_form.drop_before' | translate }}
+                  <span class="browse-link text-primary">{{ 'product_form.browse' | translate }}</span> {{ 'product_form.drop_after' | translate }}
                 </p>
               </div>
             </ngx-dropzone-label>
@@ -76,21 +75,21 @@
                 (removed)="onRemoveMedia(item, $index)"
               >
                 <ngx-dropzone-label>
-                  <span *ngIf="item.isUploading" class="upload-status-badge">جاري الرفع...</span>
-                  <span *ngIf="item.error" class="upload-status-badge error">فشل الرفع</span>
+                  <span *ngIf="item.isUploading" class="upload-status-badge">{{ 'product_form.uploading' | translate }}</span>
+                  <span *ngIf="item.error" class="upload-status-badge error">{{ 'product_form.upload_failed' | translate }}</span>
                 </ngx-dropzone-label>
               </ngx-dropzone-image-preview>
             }
           </div>
 
-          <div class="f-s-14 f-w-600 m-b-8 d-block m-t-15">Files:</div>
+          <div class="f-s-14 f-w-600 m-b-8 d-block m-t-15">{{ 'product_form.files' | translate }}</div>
         </mat-card>
         <mat-card class="cardWithShadow b-1 variations rounded p-30">
           <div class="d-flex align-items-center justify-content-between m-b-20 flex-wrap gap-12">
             <div>
-              <h4 Ctitle class="m-b-4">Product Variations</h4>
+              <h4 Ctitle class="m-b-4">{{ 'product_form.variations' | translate }}</h4>
               <p class="text-muted f-s-13 m-b-0">
-                Add variations such as color, size, material, or custom options.
+                {{ 'product_form.variations_hint' | translate }}
               </p>
             </div>
             @if (variables.length > 0) {
@@ -102,7 +101,7 @@
               >
                 <span class="btn-content">
                   <i class="iconify f-s-16" data-icon="solar:add-circle-linear"></i>
-                  <span>Add Variation</span>
+                  <span>{{ 'product_form.add_variation' | translate }}</span>
                 </span>
               </button>
             }
@@ -114,9 +113,9 @@
               <div class="icon-circle bg-light-primary text-primary mx-auto m-b-12 d-flex align-items-center justify-content-center">
                 <i class="iconify f-s-28" data-icon="solar:layers-minimalistic-bold-duotone"></i>
               </div>
-              <h5 class="f-s-16 f-w-600 m-b-6">No Variations Added</h5>
+              <h5 class="f-s-16 f-w-600 m-b-6">{{ 'product_form.no_variations' | translate }}</h5>
               <p class="text-muted f-s-13 m-b-16">
-                You haven't added any variations (e.g. Color, Size, Style) for this product yet.
+                {{ 'product_form.no_variations_hint' | translate }}
               </p>
               <button
                 type="button"
@@ -126,7 +125,7 @@
               >
                 <span class="btn-content">
                   <i class="iconify f-s-16" data-icon="solar:add-circle-linear"></i>
-                  <span>Add First Variation</span>
+                  <span>{{ 'product_form.add_first_variation' | translate }}</span>
                 </span>
               </button>
             </div>
@@ -141,13 +140,13 @@
                 <div class="row align-items-center g-3 m-b-16">
                   <div class="col-md-6 col-12">
                     <mat-label class="f-s-13 f-w-600 m-b-6 d-block">
-                      Variation Name <span class="text-error">*</span>
+                      {{ 'product_form.variation_name' | translate }} <span class="text-error">*</span>
                     </mat-label>
                     <mat-form-field appearance="outline" class="w-100 p-0" color="primary">
                       <input
                         type="text"
                         matInput
-                        placeholder="e.g. Color, Size, Material"
+                        [placeholder]="'product_form.variation_name_example' | translate"
                         formControlName="name"
                       />
                     </mat-form-field>
@@ -155,30 +154,30 @@
 
                   <div class="col-md-5 col-9">
                     <mat-label class="f-s-13 f-w-600 m-b-6 d-block">
-                      Variation Type <span class="text-error">*</span>
+                      {{ 'product_form.variation_type' | translate }} <span class="text-error">*</span>
                     </mat-label>
                     <mat-form-field appearance="outline" class="w-100 p-0" color="primary">
                       <mat-select
                         formControlName="type"
                         (selectionChange)="onVariableTypeChange(i)"
-                        placeholder="Select type"
+                        [placeholder]="'product_form.select_type' | translate"
                       >
                         <mat-option value="text">
                           <div class="d-flex align-items-center gap-8">
                             <i class="iconify text-primary f-s-16" data-icon="solar:text-bold-duotone"></i>
-                            <span>Text / Label</span>
+                            <span>{{ 'product_form.types.text' | translate }}</span>
                           </div>
                         </mat-option>
                         <mat-option value="color">
                           <div class="d-flex align-items-center gap-8">
                             <i class="iconify text-warning f-s-16" data-icon="solar:pallete-2-bold-duotone"></i>
-                            <span>Color</span>
+                            <span>{{ 'product_form.types.color' | translate }}</span>
                           </div>
                         </mat-option>
                         <mat-option value="image">
                           <div class="d-flex align-items-center gap-8">
                             <i class="iconify text-info f-s-16" data-icon="solar:gallery-bold-duotone"></i>
-                            <span>Image</span>
+                            <span>{{ 'product_form.types.image' | translate }}</span>
                           </div>
                         </mat-option>
                       </mat-select>
@@ -191,7 +190,7 @@
                       mat-icon-button
                       color="warn"
                       (click)="removeVariable(i)"
-                      matTooltip="Delete Entire Variation"
+                      [matTooltip]="'product_form.delete_variation' | translate"
                       class="btn-delete-var"
                     >
                       <i class="iconify f-s-20" data-icon="solar:trash-bin-trash-bold"></i>
@@ -203,10 +202,10 @@
                 <div class="variation-values-wrapper p-16 rounded bg-light">
                   <div class="d-flex align-items-center justify-content-between m-b-12">
                     <span class="f-s-13 f-w-600 text-dark">
-                      Values for "{{ variable.get('name')?.value || 'this variation' }}"
+                      {{ variable.get('name')?.value ? ('product_form.values_for' | translate: { name: variable.get('name')?.value }) : ('product_form.values' | translate) }}
                     </span>
                     <span class="f-s-12 text-muted">
-                      Type: <strong>{{ $safeNavigationMigration(variable.get('type')?.value) | titlecase }}</strong>
+                      {{ 'product_form.type' | translate }} <strong>{{ 'product_form.types.' + (variable.get('type')?.value || 'text') | translate }}</strong>
                     </span>
                   </div>
 
@@ -222,13 +221,7 @@
                           <input
                             type="text"
                             matInput
-                            [placeholder]="
-                              variable.get('type')?.value === 'color'
-                                ? 'Color Name (e.g. Navy Blue)'
-                                : variable.get('type')?.value === 'image'
-                                ? 'Image Name (e.g. Floral Pattern)'
-                                : 'Option Value (e.g. XL, Medium, Cotton)'
-                            "
+                            [placeholder]="'product_form.value_examples.' + (variable.get('type')?.value || 'text') | translate"
                             formControlName="name"
                           />
                         </mat-form-field>
@@ -243,7 +236,7 @@
                           type="color"
                           formControlName="value"
                           class="color-picker-input"
-                          matTooltip="Choose Color"
+                          [matTooltip]="'product_form.choose_color' | translate"
                         />
                         <span class="f-s-12 text-muted color-code-text">
                           {{ val.get('value')?.value || '#16cdc7' }}
@@ -270,11 +263,11 @@
                         >
                           <span class="btn-content">
                             <i class="iconify f-s-16" data-icon="solar:upload-minimalistic-linear"></i>
-                            <span>Choose</span>
+                            <span>{{ 'product_form.choose' | translate }}</span>
                           </span>
                         </button>
                         @if (val.get('previewUrl')?.value || val.get('value')?.value) {
-                          <div class="val-img-preview rounded b-1 overflow-hidden" matTooltip="Uploaded Preview">
+                          <div class="val-img-preview rounded b-1 overflow-hidden" [matTooltip]="'product_form.preview' | translate">
                             <img [src]="val.get('previewUrl')?.value || val.get('value')?.value" alt="" class="w-100 h-100 object-cover" />
                           </div>
                         }
@@ -287,7 +280,7 @@
                         color="warn"
                         (click)="removeValue(i, j)"
                         [disabled]="getValues(i).length === 1"
-                        matTooltip="Delete Value"
+                        [matTooltip]="'product_form.delete_value' | translate"
                         class="btn-delete-val"
                       >
                         <i class="iconify f-s-18" data-icon="solar:close-circle-bold"></i>
@@ -306,7 +299,7 @@
                     >
                       <span class="btn-content">
                         <i class="iconify f-s-16" data-icon="solar:add-circle-linear"></i>
-                        <span>Add Value</span>
+                        <span>{{ 'product_form.add_value' | translate }}</span>
                       </span>
                     </button>
                   </div>
@@ -324,16 +317,16 @@
               >
                 <span class="btn-content">
                   <i class="iconify f-s-16" data-icon="solar:add-circle-linear"></i>
-                  <span>Add Another Variation</span>
+                  <span>{{ 'product_form.add_another_variation' | translate }}</span>
                 </span>
               </button>
             </div>
           }
         </mat-card>
         <mat-card class="cardWithShadow b-1 rounded p-30">
-          <h4 Ctitle>Pricing</h4>
+          <h4 Ctitle>{{ 'product_form.pricing' | translate }}</h4>
           <mat-label class="f-s-14 f-w-600 m-b-8 d-block m-t-20"
-            >Base Price <span class="text-error">*</span></mat-label
+            >{{ 'product_form.base_price' | translate }} <span class="text-error">*</span></mat-label
           >
           <mat-form-field
             appearance="outline"
@@ -345,11 +338,11 @@
               min="0"
               step="1"
               formControlName="price"
-              placeholder="Base Price "
+              [placeholder]="'product_form.base_price' | translate"
               aria-label="text"
               matInput
             />
-            <mat-hint class="f-s-12">Set the product price.</mat-hint>
+            <mat-hint class="f-s-12">{{ 'product_form.price_hint' | translate }}</mat-hint>
           </mat-form-field>
 
           <!-- <div class="f-s-14 f-w-600 m-b-8 d-block m-t-20">
@@ -462,7 +455,7 @@
       </div>
       <div class="col-lg-4">
         <mat-card class="cardWithShadow b-1 rounded p-30">
-          <h4 Ctitle class="m-b-10">Thumbnail</h4>
+          <h4 Ctitle class="m-b-10">{{ 'product_form.thumbnail' | translate }}</h4>
           <div
             class="custom-dropzone dropzone-box"
             ngx-dropzone
@@ -472,11 +465,10 @@
           >
             <ngx-dropzone-label>
               <div class="dropzone-content">
-                <p class="headline">Drop or select file</p>
+                <p class="headline">{{ 'product_form.drop_title' | translate }}</p>
                 <p class="subtext f-s-14">
-                  Drop files here or click to
-                  <span class="browse-link text-primary">browse</span> through
-                  your machine.
+                  {{ 'product_form.drop_before' | translate }}
+                  <span class="browse-link text-primary">{{ 'product_form.browse' | translate }}</span> {{ 'product_form.drop_after' | translate }}
                 </p>
               </div>
             </ngx-dropzone-label>
@@ -489,21 +481,20 @@
                 (removed)="onRemoveThumbnail(item, $index)"
               >
                 <ngx-dropzone-label>
-                  <span *ngIf="item.isUploading" class="upload-status-badge">جاري الرفع...</span>
-                  <span *ngIf="item.error" class="upload-status-badge error">فشل الرفع</span>
+                  <span *ngIf="item.isUploading" class="upload-status-badge">{{ 'product_form.uploading' | translate }}</span>
+                  <span *ngIf="item.error" class="upload-status-badge error">{{ 'product_form.upload_failed' | translate }}</span>
                 </ngx-dropzone-label>
               </ngx-dropzone-image-preview>
             }
           </div>
           <div class="f-s-12">
-            Set the product thumbnail image. Only *.png, *.jpg and *.jpeg image
-            files are accepted.
+            {{ 'product_form.thumbnail_hint' | translate }}
           </div>
-          <div class="f-s-16 f-w-500 m-t-15">Files:</div>
+          <div class="f-s-16 f-w-500 m-t-15">{{ 'product_form.files' | translate }}</div>
         </mat-card>
         <mat-card class="cardWithShadow b-1 rounded p-30">
           <div class="d-flex justify-content-between">
-            <h4 Ctitle>Status</h4>
+            <h4 Ctitle>{{ 'product_form.status' | translate }}</h4>
             <div class="cards-circle">
               <tabler-icon name="home" class="theme-icon"></tabler-icon>
             </div>
@@ -513,22 +504,22 @@
             <mat-select
               formControlName="enable"
               disableOptionCentering
-              placeholder="Select status"
+              [placeholder]="'product_form.select_status' | translate"
             >
               @for (status of productStatuses; track status) {
                 <mat-option [value]="status.value">
-                  {{ status.label }}
+                  {{ status.label | translate }}
                 </mat-option>
               }
             </mat-select>
-            <mat-hint>Set the product status.</mat-hint>
+            <mat-hint>{{ 'product_form.status_hint' | translate }}</mat-hint>
           </mat-form-field>
         </mat-card>
          <mat-card class="cardWithShadow b-1 rounded p-30">
-          <h4 Ctitle>Product Details</h4>
-          <div class="f-s-14 f-w-600 m-b-8 d-block m-t-20">Categories</div>
+          <h4 Ctitle>{{ 'product_form.details' | translate }}</h4>
+          <div class="f-s-14 f-w-600 m-b-8 d-block m-t-20">{{ 'product_form.categories' | translate }}</div>
           <mat-form-field appearance="outline" class="w-100">
-            <mat-select placeholder="Categories" formControlName="cid">
+            <mat-select [placeholder]="'product_form.categories' | translate" formControlName="cid">
               @for (category of categories(); track category) {
                 <!-- select firest option by defult   -->
                 <mat-option  [value]="category.id">
@@ -536,7 +527,7 @@
                 </mat-option>
               }
             </mat-select>
-            <mat-hint>Add product to a category.</mat-hint>
+            <mat-hint>{{ 'product_form.categories_hint' | translate }}</mat-hint>
           </mat-form-field>
           <!-- <div class="w-50 m-t-20">
             <button mat-flat-button class="bg-light-primary text-primary m-l-0">
@@ -606,7 +597,7 @@
     </div>
     <div class="d-flex gap-20">
       <button mat-flat-button type="submit">
-        {{ isEditMode ? "Update Product" : "Add Product" }}
+        {{ (isEditMode ? 'product_form.update' : 'product_form.add') | translate }}
       </button>
       <button
         mat-button
@@ -614,7 +605,7 @@
         type="button"
         (click)="getBack()"
       >
-        Cancel
+        {{ 'product_form.cancel' | translate }}
       </button>
     </div>
   </form>

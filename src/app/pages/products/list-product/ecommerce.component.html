@@ -4,23 +4,23 @@
     <div class="col-sm-4 m-t-14">
       <mat-form-field appearance="outline" class="w-30" color="primary">
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput (input)="onSearch($event)" placeholder="Search Product" />
+        <input matInput (input)="onSearch($event)" [placeholder]="'stock.search_product' | translate" />
       </mat-form-field>
 
     </div>
     <div class="col-sm-6 d-flex align-items-center justify-content-end gap-2">
       <button mat-stroked-button color="primary" routerLink="/products/stock-requests">
         <tabler-icon name="packages" class="icon-18 m-r-4"></tabler-icon>
-        طلبات إضافة المخزون
+        {{ 'stock.requests' | translate }}
       </button>
-      <button mat-flat-button color="primary" (click)="getAddProductNavigate()">Add Product</button>
+      <button mat-flat-button color="primary" (click)="getAddProductNavigate()">{{ 'stock.add_product' | translate }}</button>
     </div>
   </div>
 
   }
   @if(selection.selected.length > 0){
   <div class="d-flex justify-content-between align-items-center  m-10 ">
-    <div class="m-x-15">Selected: {{ selection.selected.length }}</div>
+    <div class="m-x-15">{{ 'stock.selected_count' | translate: { count: selection.selected.length } }}</div>
     <button mat-icon-button color="warn" class="m-r-10" (click)="deleteSelected()">
       <tabler-icon name="trash"></tabler-icon>
     </button>
@@ -47,7 +47,7 @@
       <!-- Position Column -->
       <ng-container matColumnDef="product_name">
         <th mat-header-cell *matHeaderCellDef sticky class="f-w-600 mat-subtitle-1 f-s-14">
-          Product Name
+          {{ 'stock.product_name' | translate }}
         </th>
         <td mat-cell *matCellDef="let element">
           <div class="d-flex align-items-center">
@@ -68,16 +68,16 @@
       <!-- Name Column -->
       <ng-container matColumnDef="date">
         <th mat-header-cell *matHeaderCellDef sticky class="f-w-600 mat-subtitle-1 f-s-14">
-          Date
+          {{ 'stock.date' | translate }}
         </th>
         <td mat-cell *matCellDef="let element" class="f-s-14">
-          {{ element.date }}
+          {{ formatDate(element.date) }}
         </td>
       </ng-container>
       <!-- Weight Column -->
       <ng-container matColumnDef="stock">
         <th mat-header-cell *matHeaderCellDef sticky class="f-w-600 mat-subtitle-1 f-s-14">
-          Stock
+          {{ 'stock.stock' | translate }}
         </th>
         <td mat-cell *matCellDef="let element">
           @if (element.stock>0) {
@@ -86,7 +86,7 @@
           </span>
           } @else {
           <span class="bg-light-error text-error rounded f-w-600 p-6 p-y-4 f-s-12">
-            Out Of Stock
+            {{ 'stock.out_of_stock' | translate }}
           </span>
           }
         </td>
@@ -94,16 +94,16 @@
       <!-- Symbol Column -->
       <ng-container matColumnDef="base_price">
         <th mat-header-cell *matHeaderCellDef sticky class="f-w-600 mat-subtitle-1 f-s-14">
-          Price
+          {{ 'stock.price' | translate }}
         </th>
         <td mat-cell *matCellDef="let element" class="f-s-14">
-          ${{ element.base_price }}
+          {{ element.base_price }} {{ 'dashboard.currency' | translate }}
         </td>
       </ng-container>
       <!-- Actions Column -->
       <ng-container matColumnDef="actions">
         <th mat-header-cell *matHeaderCellDef sticky class="f-w-600 mat-subtitle-1 f-s-14">
-          الإجراءات
+          {{ 'stock.actions' | translate }}
         </th>
         <td mat-cell *matCellDef="let element" class="f-s-14" (click)="$event.stopPropagation()">
           <div class="d-flex align-items-center gap-1">
@@ -112,14 +112,14 @@
                 mat-icon-button
                 color="primary"
                 (click)="getAddStockNavigate(element)"
-                matTooltip="إضافة وتوريد مخزون للمنتج"
+                [matTooltip]="'stock.add_stock' | translate"
                 type="button"
               >
                 <tabler-icon name="box-plus" class="icon-18 text-primary"></tabler-icon>
               </button>
             }
 
-            <button mat-icon-button [matMenuTriggerFor]="menu" type="button" aria-label="خيارات">
+            <button mat-icon-button [matMenuTriggerFor]="menu" type="button" [attr.aria-label]="'stock.actions' | translate">
               <mat-icon>
                 <tabler-icon name="dots-vertical"></tabler-icon>
               </mat-icon>
@@ -131,32 +131,32 @@
               <button mat-menu-item (click)="getAddStockNavigate(element)">
                 <div class="d-flex align-items-center">
                   <tabler-icon name="box-plus" class="m-x-6 text-success"></tabler-icon>
-                  <span>إضافة وتوريد مخزون</span>
+                  <span>{{ 'stock.add_stock' | translate }}</span>
                 </div>
               </button>
               <button mat-menu-item (click)="getStockRequestsNavigate(element)">
                 <div class="d-flex align-items-center">
                   <tabler-icon name="packages" class="m-x-6 text-primary"></tabler-icon>
-                  <span>سجل طلبات المخزون</span>
+                  <span>{{ 'stock.requests_log' | translate }}</span>
                 </div>
               </button>
             }
             <button mat-menu-item (click)="getViewNavigate(element)">
               <div class="d-flex align-items-center">
                 <tabler-icon name="eye" class="m-x-6"></tabler-icon>
-                <span>عرض المنتج</span>
+                <span>{{ 'stock.view_product' | translate }}</span>
               </div>
             </button>
             <button mat-menu-item (click)="getEditProduct(element)">
               <div class="d-flex align-items-center">
                 <tabler-icon name="pencil" class="m-x-6"></tabler-icon>
-                <span>تعديل</span>
+                <span>{{ 'stock.edit' | translate }}</span>
               </div>
             </button>
             <button mat-menu-item (click)="openDialog(element.id)">
               <div class="d-flex align-items-center text-error">
                 <tabler-icon name="trash" class="m-x-6"></tabler-icon>
-                <span>حذف</span>
+                <span>{{ 'stock.delete' | translate }}</span>
               </div>
             </button>
           </mat-menu>
@@ -166,7 +166,7 @@
       <tr mat-row *matRowDef="let row; columns: displayedColumns" (click)="selection.toggle(row)"></tr>
     </table>
     @if(!isLoading && dataSource.data.length === 0){
-    <h2 class="text-center p-30 d-block">Not Found</h2>
+    <h2 class="text-center p-30 d-block">{{ 'stock.no_products' | translate }}</h2>
     }
     <mat-paginator
       #paginator

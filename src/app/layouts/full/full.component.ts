@@ -63,6 +63,8 @@ interface apps {
 })
 export class FullComponent implements OnInit {
   navItems = navItems;
+  /** One list for the mobile drawer, so open groups aren't rebuilt on every change detection. */
+  menuItems = navItems();
 
   @ViewChild('leftsidenav')
   public sidenav: MatSidenav;

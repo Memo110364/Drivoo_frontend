@@ -1,6 +1,8 @@
 import { Component, HostBinding, Input, OnInit, OnChanges, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { NavItem } from './nav-item';
-import { Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { NavService } from '../../../../../services/nav.service';
 import { animate, state, style, transition, trigger, } from '@angular/animations';
 import { TranslateModule } from '@ngx-translate/core';
@@ -40,12 +42,27 @@ export class AppNavItemComponent implements OnChanges {
     if (this.depth === undefined) {
       this.depth = 0;
     }
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed()
+      )
+      .subscribe(() => this.expandIfActive());
   }
 
   ngOnChanges() {
     const url = this.navService.currentUrl();
     if (this.item.route && url) {
       this.expanded = url.indexOf(`/${this.item.route}`) === 0;
+      this.ariaExpanded = this.expanded;
+    }
+    this.expandIfActive();
+  }
+
+  /** Opens the group that holds the current page. */
+  private expandIfActive() {
+    if (this.isChildActive(this.item)) {
+      this.expanded = true;
       this.ariaExpanded = this.expanded;
     }
   }
@@ -56,6 +73,7 @@ export class AppNavItemComponent implements OnChanges {
     }
     if (item.children && item.children.length) {
       this.expanded = !this.expanded;
+      this.ariaExpanded = this.expanded;
     }
     //scroll
     window.scroll({
@@ -63,7 +81,8 @@ export class AppNavItemComponent implements OnChanges {
       left: 0,
       behavior: 'smooth',
     });
-    if (!this.expanded) {
+    // Closing a group must not close the whole menu; only a real link does.
+    if (!item.children?.length) {
       if (window.innerWidth < 1024) {
         this.notify.emit();
       }

@@ -4,7 +4,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MaterialModule } from 'src/app/material.module';
 import { TablerIconsModule } from 'angular-tabler-icons';
 import { TranslateModule } from '@ngx-translate/core';
-import { StockRequest } from 'src/app/services/api/stock-request.service';
+import { StockRequest, STOCK_STATUS_KEYS } from 'src/app/services/api/stock-request.service';
 
 @Component({
   selector: 'app-stock-request-details-dialog',
@@ -19,6 +19,8 @@ import { StockRequest } from 'src/app/services/api/stock-request.service';
   styleUrl: './stock-request-details-dialog.component.scss'
 })
 export class StockRequestDetailsDialogComponent {
+  readonly statusKeys = STOCK_STATUS_KEYS;
+
   constructor(
     public dialogRef: MatDialogRef<StockRequestDetailsDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public request: StockRequest

@@ -1,6 +1,7 @@
 import {Component, signal, OnInit, AfterViewInit, ChangeDetectionStrategy} from '@angular/core';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {OrderService} from 'src/app/services/apps/order/order.service';
+import {serverMessage} from 'src/app/services/api/api-error';
 import {LogisticsService} from 'src/app/services/api/logistics.service'
 import {OrderFullDetails, OrderList} from '../order-objects';
 import {TranslateModule} from '@ngx-translate/core';
@@ -351,12 +352,12 @@ export class AddOrderComponent implements OnInit{
               this.router.navigate(['/orders']);
             }
           } else {
-            this.showSnackbar('Error creating invoice');
+            this.showSnackbar(serverMessage(res, 'Error creating invoice'));
           }
         },
         error: (err) => {
           console.error('Error creating order:', err);
-          this.showSnackbar('Error creating order');
+          this.showSnackbar(serverMessage(err, 'Error creating order'));
         }
       });      
     }

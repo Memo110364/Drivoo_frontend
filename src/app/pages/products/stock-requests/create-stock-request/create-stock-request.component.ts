@@ -5,10 +5,14 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MaterialModule } from 'src/app/material.module';
 import { TablerIconsModule } from 'angular-tabler-icons';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { ProductService as ProductApiService } from 'src/app/services/api/product.service';
 import { StockRequestService } from 'src/app/services/api/stock-request.service';
+import { serverMessage } from 'src/app/services/api/api-error';
+
+/** Sent to the API as the option name of a product without variants; the page shows its translation. */
+const DEFAULT_OPTION = 'افتراضي (Default)';
 
 export interface StockItemForm {
   id: number;
@@ -41,12 +45,18 @@ export class CreateStockRequestComponent implements OnInit {
   private snackBar = inject(MatSnackBar);
   private productApiService = inject(ProductApiService);
   private stockRequestService = inject(StockRequestService);
+  private translate = inject(TranslateService);
+
+  readonly defaultOption = DEFAULT_OPTION;
 
   productId = signal<number | null>(null);
   product = signal<any | null>(null);
   optionsObject = signal<Record<string, any>>({});
   optionsList = signal<any[]>([]);
   stockItems = signal<StockItemForm[]>([]);
+
+  /** Translation key of the reason there is nothing to add stock to, or null. */
+  loadProblem = signal<string | null>(null);
 
   isLoading = signal<boolean>(false);
   isSubmitting = signal<boolean>(false);
@@ -61,11 +71,15 @@ export class CreateStockRequestComponent implements OnInit {
   notes: string = '';
 
   depots = [
-    { id: 1, name: 'المخزن الرئيسي - القاهرة' },
+    { id: 1, name: 'المخزن الرئيسي - القاهرة', labelKey: 'stock.main_warehouse' },
     // { id: 2, name: 'مخزن العبور المركزي' },
     // { id: 3, name: 'مخزن الإسكندرية' },
     // { id: 4, name: 'مخزن الجيزة' }
   ];
+
+  get selectedDepotLabelKey(): string {
+    return this.depots.find(d => d.name === this.depot_name)?.labelKey ?? this.depots[0].labelKey;
+  }
 
   filteredStockItems = computed(() => {
     const q = this.searchQuery().trim().toLowerCase();
@@ -92,7 +106,7 @@ export class CreateStockRequestComponent implements OnInit {
       const numericId = idParam ? Number(idParam) : null;
 
       if (!numericId || isNaN(numericId)) {
-        this.snackBar.open('يرجى اختيار منتج أولاً لإضافة وتوريد المخزون', 'إغلاق', { duration: 4000 });
+        this.snackBar.open(this.translate.instant('stock.choose_product_first'), this.translate.instant('stock.close'), { duration: 4000 });
         this.router.navigate(['/products']);
         return;
       }
@@ -104,23 +118,31 @@ export class CreateStockRequestComponent implements OnInit {
 
   loadProductDetails(id: number): void {
     this.isLoading.set(true);
+    this.loadProblem.set(null);
+    this.stockItems.set([]);
     this.productApiService.getProductById(id).subscribe({
       next: (res: any) => {
         const data = res?.data || res;
-        this.processProductData(data, id);
+        this.processProductData(data);
         this.isLoading.set(false);
       },
       error: (err: any) => {
-        console.warn('getProductById failed or not yet available, falling back to mock product template:', err);
-        // const mockData = this.getMockProductData(id);
-        // this.processProductData(mockData, id);
+        console.error('Error loading product:', err);
+        this.product.set(null);
+        this.loadProblem.set('stock.product_unavailable');
         this.isLoading.set(false);
       }
     });
   }
 
-  private processProductData(data: any, id: number): void {
-    const prod = data?.product || data;
+  private processProductData(data: any): void {
+    if (!data?.product) {
+      this.product.set(null);
+      this.loadProblem.set('stock.product_unavailable');
+      return;
+    }
+
+    const prod = data.product;
     this.product.set(prod);
 
     const optionsObj = data?.options_object || {};
@@ -147,19 +169,8 @@ export class CreateStockRequestComponent implements OnInit {
       });
       this.stockItems.set(mapped);
     } else {
-      // Default single stock row if no variants
-      this.stockItems.set([
-        {
-          id: 1,
-          stockId: 1,
-          sku: `${id} - default`,
-          path: [],
-          option_name: 'افتراضي (Default)',
-          current_stock: Number(prod?.stock) || 0,
-          quantity_to_add: 0,
-          notes: ''
-        }
-      ]);
+      // SKUs exist only after the warehouse accepts the product, even for a product without variants.
+      this.loadProblem.set('stock.skus_not_ready');
     }
   }
 
@@ -190,7 +201,7 @@ export class CreateStockRequestComponent implements OnInit {
       return sku;
     }
 
-    return 'افتراضي (Default)';
+    return DEFAULT_OPTION;
   }
 
   incrementQty(item: StockItemForm, step: number = 1): void {
@@ -234,7 +245,7 @@ export class CreateStockRequestComponent implements OnInit {
       quantity_to_add: val
     }));
     this.stockItems.set(list);
-    this.snackBar.open(`تم تطبيق ${val} قطعة على جميع الخيارات`, 'إغلاق', { duration: 2500 });
+    this.snackBar.open(this.translate.instant('stock.bulk_applied', { count: val }), this.translate.instant('stock.close'), { duration: 2500 });
   }
 
   resetAllQuantities(): void {
@@ -249,7 +260,7 @@ export class CreateStockRequestComponent implements OnInit {
   submitStockRequest(): void {
     const totalQty = this.totalQuantityToAdd();
     if (totalQty <= 0) {
-      this.snackBar.open('يرجى تحديد عدد القطع المراد إضافتها لخيار واحد على الأقل', 'تنبيه', { duration: 4000 });
+      this.snackBar.open(this.translate.instant('stock.quantity_required'), this.translate.instant('stock.notice'), { duration: 4000 });
       return;
     }
 
@@ -285,7 +296,7 @@ export class CreateStockRequestComponent implements OnInit {
       next: (res: any) => {
         this.isSubmitting.set(false);
         if(res.status=="success"){
-          this.snackBar.open('تم إنشاء وإرسال طلب إضافة المخزون بنجاح!', 'تم', { duration: 3500 });
+          this.snackBar.open(this.translate.instant('stock.created'), this.translate.instant('stock.done'), { duration: 3500 });
         // Navigate to stock requests list for this product
         if (this.productId()) {
           this.router.navigate(['/products', this.productId(), 'stock-requests']);
@@ -293,14 +304,14 @@ export class CreateStockRequestComponent implements OnInit {
           this.router.navigate(['/products/stock-requests']);
         }
       }else{
-          this.snackBar.open(res.message, '', { duration: 3500 });
+          this.snackBar.open(serverMessage(res, this.translate.instant('stock.save_failed')), this.translate.instant('stock.close'), { duration: 5000 });
 
       }
       },
       error: (err: any) => {
         console.error('Error submitting stock request:', err);
         this.isSubmitting.set(false);
-        this.snackBar.open('حدث خطأ أثناء حفظ طلب المخزون', 'إغلاق', { duration: 3500 });
+        this.snackBar.open(serverMessage(err, this.translate.instant('stock.save_failed')), this.translate.instant('stock.close'), { duration: 5000 });
       }
     });
   }

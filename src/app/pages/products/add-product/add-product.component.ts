@@ -25,6 +25,7 @@ import {
   Toolbar,
 } from 'ngx-editor';
 import { TablerIconsModule } from 'angular-tabler-icons';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import { MediaService } from '../../../services/api/media.service';
 import { ProductService as ProductApiService } from '../../../services/api/product.service';
@@ -35,6 +36,14 @@ export interface UploadedMediaItem {
   isUploading?: boolean;
   error?: boolean;
 }
+
+/** Label shown for each required control, by its path in the form. */
+const FIELD_LABELS: Record<string, string> = {
+  Name: 'product_form.name',
+  'variables.name': 'product_form.variation_name',
+  'variables.type': 'product_form.variation_type',
+  'variables.values.name': 'product_form.variation_value',
+};
 
 @Component({
   selector: 'app-add-product',
@@ -48,6 +57,7 @@ export interface UploadedMediaItem {
     NgxEditorComponent,
     NgxEditorMenuComponent,
     TablerIconsModule,
+    TranslateModule,
   ],
   templateUrl: './add-product.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -59,6 +69,7 @@ export class AddProductComponent implements OnInit {
   private productApiService = inject(ProductApiService);
   private fb = inject(FormBuilder);
   private mediaService = inject(MediaService);
+  private translate = inject(TranslateService);
   html = '';
   editor: Editor;
   htmlContent1 = '';
@@ -94,8 +105,8 @@ export class AddProductComponent implements OnInit {
   ];
 
   productStatuses = [
-    { label: 'Active', value: '1' },
-    { label: 'Inactive', value: '0' },
+    { label: 'product_form.active', value: '1' },
+    { label: 'product_form.inactive', value: '0' },
   ];
   selectedOption: string = '';
   tags: string[] = []; // Selected tags
@@ -206,11 +217,11 @@ export class AddProductComponent implements OnInit {
           const valGroup = this.getValues(variableIndex).at(valueIndex);
           valGroup.get('value')?.setValue(mediaUrl);
           valGroup.get('previewUrl')?.setValue(mediaUrl);
-          this.showSnackbar('تم رفع الصورة بنجاح');
+          this.showSnackbar(this.translate.instant('product_form.image_uploaded'));
         },
         error: (err: any) => {
           console.error('Error uploading image:', err);
-          this.showSnackbar('فشل رفع الصورة');
+          this.showSnackbar(this.translate.instant('product_form.image_failed'));
         }
       });
     }
@@ -297,13 +308,13 @@ export class AddProductComponent implements OnInit {
           mediaItem.isUploading = false;
 
           this.mediaArray.at(controlIndex)?.setValue(mediaId);
-          this.showSnackbar('تم رفع الصورة بنجاح');
+          this.showSnackbar(this.translate.instant('product_form.image_uploaded'));
         },
         error: (err: any) => {
           console.error('Error uploading media:', err);
           mediaItem.isUploading = false;
           mediaItem.error = true;
-          this.showSnackbar('فشل رفع الصورة');
+          this.showSnackbar(this.translate.instant('product_form.image_failed'));
         }
       });
     });
@@ -347,13 +358,13 @@ export class AddProductComponent implements OnInit {
           thumbItem.isUploading = false;
 
           this.Thumbnail.setValue(thumbUrl);
-          this.showSnackbar('تم رفع الصورة المصغرة بنجاح');
+          this.showSnackbar(this.translate.instant('product_form.thumbnail_uploaded'));
         },
         error: (err: any) => {
           console.error('Error uploading thumbnail:', err);
           thumbItem.isUploading = false;
           thumbItem.error = true;
-          this.showSnackbar('فشل رفع الصورة المصغرة');
+          this.showSnackbar(this.translate.instant('product_form.thumbnail_failed'));
         }
       
     });
@@ -396,7 +407,7 @@ export class AddProductComponent implements OnInit {
   getAddProduct(data: any) {
     // Check if any media is still uploading
     if (this.mediaFiles.some(m => m.isUploading) || this.thumbnailFiles.some(t => t.isUploading)) {
-      this.showSnackbar('يرجى الانتظار حتى يكتمل رفع الصور');
+      this.showSnackbar(this.translate.instant('product_form.wait_upload'));
       return;
     }
 
@@ -463,19 +474,21 @@ export class AddProductComponent implements OnInit {
       // return
       this.productApiService.createProduct(data).subscribe({
         next: (res: any) => {
-          this.showSnackbar('تم اضافة المنتج بنجاح');
+          this.showSnackbar(this.translate.instant('product_form.created'));
           this.getBack();
         },
         error: (err: any) => {
           console.error('Error creating product:', err);
-          this.showSnackbar('فشل اضافة المنتج');
+          this.showSnackbar(this.translate.instant('product_form.create_failed'));
         }
       });
     }
     else {
       const errors = this.checkFormErrors(this.AddProduct); 
       errors.forEach((error: any) => {
-        this.showSnackbar(error.field + ' is required');
+        const label = FIELD_LABELS[error.field];
+        const field = label ? this.translate.instant(label) : error.field;
+        this.showSnackbar(this.translate.instant('product_form.required', { field }));
       });
     }
   }
@@ -588,7 +601,7 @@ export class AddProductComponent implements OnInit {
   return errors;
 }
 showSnackbar(message: string): void {
-    this.snackBar.open(message, 'Close', {
+    this.snackBar.open(message, this.translate.instant('product_form.close'), {
       duration: 3000,
       horizontalPosition: 'center',
       verticalPosition: 'top',

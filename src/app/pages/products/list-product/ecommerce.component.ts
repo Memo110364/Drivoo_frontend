@@ -14,19 +14,22 @@ import { MaterialModule } from 'src/app/material.module';
 import { CommonModule } from '@angular/common';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { IconModule } from 'src/app/icon/icon.module';
-import { MatPaginator } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorIntl } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { DeleteDialogComponent } from '../../delete-dialog/delete-dialog.component';
 import { ProductService as AppProductService } from 'src/app/services/apps/product/product.service';
 import { ProductService as ProductApiService } from 'src/app/services/api/product.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatedPaginatorIntl } from 'src/app/services/translated-paginator-intl';
 import { Element } from './ecommerceData';
 import { debounceTime, distinctUntilChanged, forkJoin, Subject, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-ecommerce',
-  imports: [MaterialModule, IconModule, CommonModule, RouterLink],
+  imports: [MaterialModule, IconModule, CommonModule, RouterLink, TranslateModule],
+  providers: [{ provide: MatPaginatorIntl, useClass: TranslatedPaginatorIntl }],
   templateUrl: './ecommerce.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ecommerce.component.scss',
@@ -38,6 +41,7 @@ export class ProductComponent implements AfterViewInit, OnInit, OnDestroy {
   private router = inject(Router);
   private appProductService = inject(AppProductService);
   private productApiService = inject(ProductApiService);
+  private translate = inject(TranslateService);
   readonly dialog = inject(MatDialog);
 
   displayedColumns: string[] = [
@@ -137,19 +141,6 @@ export class ProductComponent implements AfterViewInit, OnInit, OnDestroy {
             categoryName = typeof item.category === 'string' ? item.category : (item.category?.name || '');
           }
 
-          let formattedDate = '';
-          if (item.created_at) {
-            const dt = new Date(item.created_at);
-            formattedDate = isNaN(dt.getTime()) ? item.created_at : dt.toLocaleDateString('en-US', {
-              weekday: 'short',
-              month: 'short',
-              day: '2-digit',
-              year: 'numeric'
-            });
-          } else {
-            formattedDate = item.date || '';
-          }
-
           const isStock =
             item.status === 'active' ||
             item.status === true ||
@@ -168,7 +159,7 @@ export class ProductComponent implements AfterViewInit, OnInit, OnDestroy {
               'assets/images/products/s3.jpg',
             product_name: item.name || item.product_name || item.title || '',
             categories: categoryName ? [categoryName] : [],
-            date: formattedDate,
+            date: item.created_at || item.date || '',
             status: isStock,
             stock:item.stock,
             base_price: Number(item.price ?? item.base_price ?? 0),
@@ -191,9 +182,24 @@ export class ProductComponent implements AfterViewInit, OnInit, OnDestroy {
       error: (err: any) => {
         console.error('Error fetching products:', err);
         this.isLoading = false;
-        this.openSnackBar('حدث خطأ أثناء جلب المنتجات');
+        this.openSnackBar(this.translate.instant('stock.load_products_failed'));
         this.cdr.detectChanges();
       }
+    });
+  }
+
+  /** Formatted while rendering, so the date follows the language when the user switches it. */
+  formatDate(value: string): string {
+    const date = new Date(value);
+    if (!value || isNaN(date.getTime())) {
+      return value || '';
+    }
+    const locale = this.translate.getCurrentLang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US';
+    return date.toLocaleDateString(locale, {
+      weekday: 'short',
+      month: 'short',
+      day: '2-digit',
+      year: 'numeric'
     });
   }
 
@@ -219,15 +225,16 @@ export class ProductComponent implements AfterViewInit, OnInit, OnDestroy {
   /** The label for the checkbox on the passed row */
   checkboxLabel(row?: Element): string {
     if (!row) {
-      return `${this.isAllSelected() ? 'deselect' : 'select'} all`;
+      return this.translate.instant(this.isAllSelected() ? 'stock.deselect_all' : 'stock.select_all');
     }
-    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${
-      row.id + 1
-    }`;
+    return this.translate.instant(
+      this.selection.isSelected(row) ? 'stock.deselect_row' : 'stock.select_row',
+      { name: row.product_name }
+    );
   }
 
   openSnackBar(message: string): void {
-    this._snackBar.open(message, 'Close', {
+    this._snackBar.open(message, this.translate.instant('stock.close'), {
       duration: this.durationInSeconds * 1000,
       verticalPosition: 'top',
       horizontalPosition: 'center',
@@ -237,12 +244,12 @@ export class ProductComponent implements AfterViewInit, OnInit, OnDestroy {
   getDeletedById(id: number): void {
     this.productApiService.deleteProduct(id.toString()).subscribe({
       next: () => {
-        this.openSnackBar('تم حذف المنتج بنجاح');
+        this.openSnackBar(this.translate.instant('stock.product_deleted'));
         this.loadProducts(this.currentPage, this.pageSize, this.searchQuery);
       },
       error: (err: any) => {
         console.error('Error deleting product:', err);
-        this.openSnackBar('فشل حذف المنتج');
+        this.openSnackBar(this.translate.instant('stock.product_delete_failed'));
       }
     });
   }
@@ -293,13 +300,13 @@ export class ProductComponent implements AfterViewInit, OnInit, OnDestroy {
     );
     forkJoin(deleteRequests).subscribe({
       next: () => {
-        this.openSnackBar('تم حذف المنتجات المحددة بنجاح');
+        this.openSnackBar(this.translate.instant('stock.products_deleted'));
         this.selection.clear();
         this.loadProducts(this.currentPage, this.pageSize, this.searchQuery);
       },
       error: (err: any) => {
         console.error('Error deleting selected products:', err);
-        this.openSnackBar('فشل حذف بعض المنتجات');
+        this.openSnackBar(this.translate.instant('stock.products_delete_failed'));
         this.loadProducts(this.currentPage, this.pageSize, this.searchQuery);
       }
     });
@@ -323,7 +330,7 @@ export class ProductComponent implements AfterViewInit, OnInit, OnDestroy {
     if (productId) {
       this.router.navigate(['/products', productId, 'stock-requests', 'create']);
     } else {
-      this.openSnackBar('يرجى اختيار منتج أولاً لإضافة وتوريد المخزون');
+      this.openSnackBar(this.translate.instant('stock.choose_product_first'));
     }
   }
 }

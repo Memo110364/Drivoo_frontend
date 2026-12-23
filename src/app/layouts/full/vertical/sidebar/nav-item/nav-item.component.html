@@ -15,7 +15,7 @@
   } @else {
   <span class="iconify routeIcon" matListItemIcon [attr.data-icon]="item.iconName"></span>
   }
-  <span class="hide-menu">{{ item.displayName | translate }}</span>
+  <span class="hide-menu">{{ 'navbar.' + item.displayName | translate }}</span>
 
   @if(item.children && item.children.length) {
   <span class="arrow-icon" fxFlex>
@@ -37,7 +37,7 @@
 @if(!item.navCap && item.external) {
 <mat-list-item onClick="window.open('//google.com')" class="menu-list-item" target="_blank">
   <span class="iconify routeIcon" matListItemIcon [attr.data-icon]="item.iconName"></span>
-  <span class="hide-menu">{{ item.displayName | translate }}</span>
+  <span class="hide-menu">{{ 'navbar.' + item.displayName | translate }}</span>
 </mat-list-item>
 }
 

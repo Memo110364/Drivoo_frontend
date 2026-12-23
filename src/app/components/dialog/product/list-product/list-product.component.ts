@@ -21,11 +21,13 @@ import { ProductService as ProductApiService } from 'src/app/services/api/produc
 import { ProductService} from 'src/app/services/apps/product/product.service';
 import { Product } from 'src/app/pages/products/product.object';
 import { ViewProductComponent } from '../view-product/view-product.component';
+import { TranslateModule } from '@ngx-translate/core';
 import {MatSliderModule} from '@angular/material/slider';
 export interface Section {
   name: string;
   icon: string;
   id?:number;
+  labelKey?: string;
 }
 
 @Component({
@@ -38,6 +40,7 @@ export interface Section {
     NgScrollbarModule,
     ViewProductComponent,
     MatSliderModule,
+    TranslateModule,
   ],
   templateUrl: './list-product.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -69,10 +72,10 @@ export class ListProductComponent implements OnInit {
   ];
   selectedCategory: string = this.folders[0].name;
   notes: Section[] = [
-    { name: 'newest', icon: 'calendar' },
-    { name: 'Price: High-Low', icon: 'sort-descending' },
-    { name: 'Price: Low-High', icon: 'sort-ascending' },
-    { name: 'discounted', icon: 'percentage' },
+    { name: 'newest', icon: 'calendar', labelKey: 'product_picker.sort.newest' },
+    { name: 'Price: High-Low', icon: 'sort-descending', labelKey: 'product_picker.sort.price_desc' },
+    { name: 'Price: Low-High', icon: 'sort-ascending', labelKey: 'product_picker.sort.price_asc' },
+    { name: 'discounted', icon: 'percentage', labelKey: 'product_picker.sort.discounted' },
   ];
   selectedSortBy: string = this.notes[0].name;
   selectedColor: string | null = null;

@@ -8,6 +8,7 @@ import {
   MatDialogTitle,
 } from '@angular/material/dialog';
 import { MaterialModule } from 'src/app/material.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-delete-dialog',
@@ -17,6 +18,7 @@ import { MaterialModule } from 'src/app/material.module';
     MatDialogTitle,
     MatDialogContent,
     MaterialModule,
+    TranslateModule,
   ],
   templateUrl: './delete-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,

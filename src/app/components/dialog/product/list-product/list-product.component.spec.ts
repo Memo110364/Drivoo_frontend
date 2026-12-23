@@ -4,6 +4,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { TablerIconsModule } from 'angular-tabler-icons';
+import { TranslateModule } from '@ngx-translate/core';
 import * as TablerIcons from 'angular-tabler-icons/icons';
 
 import { ListProductComponent } from './list-product.component';
@@ -14,7 +15,7 @@ describe('ListProductComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ListProductComponent, TablerIconsModule.pick(TablerIcons)],
+      imports: [ListProductComponent, TablerIconsModule.pick(TablerIcons), TranslateModule.forRoot()],
       providers: [
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),

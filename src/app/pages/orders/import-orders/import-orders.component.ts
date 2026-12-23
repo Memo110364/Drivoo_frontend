@@ -435,7 +435,7 @@ export class ImportOrdersComponent implements OnInit {
     const skus = Array.from(skuSet);
     if (skus.length === 0) {
       this.stockApiStatus.set('idle');
-      this.stockApiMessage.set('لم يتم العثور على أكواد SKU في المنتجات');
+      this.stockApiMessage.set('stock.inspector.no_skus');
       return;
     }
 
@@ -445,7 +445,7 @@ export class ImportOrdersComponent implements OnInit {
       next: (res: any) => {
         this.isCheckingStock.set(false);
         this.stockApiStatus.set('success');
-        this.stockApiMessage.set('تم استرجاع تفاصيل المنتجات والمخزون بنجاح من الخادم');
+        this.stockApiMessage.set('stock.inspector.loaded');
         this.applyServerStockResponse(skus, res);
       },
       error: (err: any) => {
@@ -453,7 +453,7 @@ export class ImportOrdersComponent implements OnInit {
         console.warn('Backend SKU endpoint error / fallback:', err);
         this.stockApiStatus.set('fallback');
         this.stockApiMessage.set(
-          'تعذر جلب المخزون من الخادم. تم تفعيل مخزون افتراضي ذكي للمعاينة.'
+          'stock.inspector.fallback'
         );
         this.applyFallbackStock(skus);
       }

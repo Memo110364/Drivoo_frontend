@@ -1,10 +1,9 @@
-<h2 mat-dialog-title>Delete Confirmation</h2>
+<h2 mat-dialog-title>{{ 'stock.delete_title' | translate }}</h2>
 <mat-dialog-content>
-  Would you like to delete
-  {{ itemCount > 1 ? "these products" : "this product" }}?
+  {{ (itemCount > 1 ? 'stock.delete_many' : 'stock.delete_one') | translate }}
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-button mat-dialog-close>{{ 'stock.cancel' | translate }}</button>
   <button
     mat-button
     mat-dialog-close
@@ -12,6 +11,6 @@
     class="text-error"
     (click)="confirmDelete()"
   >
-    Delete
+    {{ 'stock.delete' | translate }}
   </button>
 </mat-dialog-actions>

@@ -1,5 +1,5 @@
 <mat-sidenav-container class="mainWrapper" autosize autoFocus [ngClass]="{
-  'sidebarNav-mini': options.sidenavCollapsed && options.navPos !== 'top' &&  !resView,
+  'sidebarNav-mini': !options.horizontal && options.sidenavCollapsed && options.navPos !== 'top' &&  !resView,
   'sidebarNav-horizontal': options.horizontal,
   cardBorder: options.cardBorder,
   
@@ -33,24 +33,19 @@
   }
 
   <!-- ============================================================== -->
-  <!-- horizontal Sidebar -->
+  <!-- Mobile Sidebar: same items as the horizontal menu -->
   <!-- ============================================================== -->
   @if (resView) {
   <mat-sidenav #leftsidenav [mode]="'over'" [opened]="options.sidenavOpened && !isTablet"
     (openedChange)="onSidenavOpenedChange($event)" (closedStart)="onSidenavClosedStart()" class="sidebarNav">
-    <div class="iconMenu">
-      <app-iconmenu (toggleCollapsed)="toggleCollapsed()" (openClosedMenu)="openClosedMenu()"
-        (iconSelected)="onIconSelected($event)"></app-iconmenu>
-    </div>
-    <div class="flex-layout flex flex-col h-screen inner-sidebar w-[calc(100%-80px)] ml-20 rtl:mr-20 rtl:ml-0">
+    <div class="flex-layout flex flex-col h-screen inner-sidebar w-full">
       <app-sidebar (toggleMobileNav)="sidenav.toggle()" [showToggle]="isOver"></app-sidebar>
       <ng-scrollbar class="relative" style="height: 100%">
         <mat-nav-list class="sidebar-list">
-          @for(menus of navItems(); track menus) { @if(selectedIcon===menus.id){
-          @for(item of menus.children; track item){
-          <app-nav-item [item]="item" (notify)="sidenav.toggle()">
+          @for(item of menuItems; track item.id) {
+          <app-nav-item [item]="item" (notify)="sidenav.close()" class="top-parent">
           </app-nav-item>
-          } } }
+          }
         </mat-nav-list>
       </ng-scrollbar>
     </div>

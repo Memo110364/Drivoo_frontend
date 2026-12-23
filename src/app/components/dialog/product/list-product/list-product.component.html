@@ -11,7 +11,7 @@
     <mat-sidenav-container class="email-box">
       <mat-sidenav #mailnav [mode]="isOver() ? 'over' : 'side'" [opened]="!isOver()" class="mail-sidebar">
         <ng-scrollbar class="position-relative" style="height: 100%">
-          <h5 class="m-0 p-t-16 p-x-32 f-s-14 f-w-600">Filter by Category</h5>
+          <h5 class="m-0 p-t-16 p-x-32 f-s-14 f-w-600">{{ 'product_picker.filter_category' | translate }}</h5>
           <div class="p-16">
             <mat-nav-list>
               @for(folder of folders; track folder){
@@ -21,14 +21,12 @@
                 <span matListItemIcon class="m-r-0">
                   <i [attr.data-icon]="folder.icon" class="iconify text-2xl"></i>
                 </span>
-                <span matListItemTitle class="f-w-400 f-s-14">{{
-                  folder.name | titlecase
-                  }}</span>
+                <span matListItemTitle class="f-w-400 f-s-14">{{ folder.id === 0 ? ('product_picker.all' | translate) : (folder.name | titlecase) }}</span>
               </mat-list-item>
               }
             </mat-nav-list>
           </div>
-          <h5 class="m-0 p-t-16 p-x-32 f-s-14 f-w-600 b-t-1">Sort By</h5>
+          <h5 class="m-0 p-t-16 p-x-32 f-s-14 f-w-600 b-t-1">{{ 'product_picker.sort_by' | translate }}</h5>
           <div class="p-16">
             <mat-nav-list>
               @for (note of notes; track note) {
@@ -37,15 +35,13 @@
                 <span matListItemIcon class="m-r-0">
                   <i-tabler name="{{ note.icon }}" class="icon-18"></i-tabler>
                 </span>
-                <span matListItemTitle class="f-w-400 f-s-14">{{
-                  note.name | titlecase
-                  }}</span>
+                <span matListItemTitle class="f-w-400 f-s-14">{{ note.labelKey ?? note.name | translate }}</span>
               </mat-list-item>
               }
             </mat-nav-list>
           </div>
           
-          <h5 class="m-0 p-t-16 p-x-32 f-s-14 f-w-600 b-t-1">By Pricing</h5>
+          <h5 class="m-0 p-t-16 p-x-32 f-s-14 f-w-600 b-t-1">{{ 'product_picker.by_price' | translate }}</h5>
           <div class="p-16 pricing-section">
             <mat-slider min="0" max="10000" discrete="true" [displayWith]="formatLabel">
               <input value="0" matSliderStartThumb (input)="getPricing($event, 'start')"  [(ngModel)]="startValue" discrete="true"   />
@@ -54,7 +50,7 @@
           </div>
           <div class="b-t-1 p-20">
             <button mat-flat-button class="w-100 m-y-20" (click)="getRestFilter()">
-              Reset Filters
+              {{ 'product_picker.reset' | translate }}
             </button>
           </div>
         </ng-scrollbar>
@@ -63,9 +59,9 @@
         <div class="product-content-wrapper">
           <div class="d-flex align-items-center justify-content-between m-b-24">
             @if(!isMobileView){
-            <h6 class="f-s-20 f-w-600">Products</h6>
+            <h6 class="f-s-20 f-w-600">{{ 'product_picker.products' | translate }}</h6>
             } @if(isMobileView){
-            <button mat-mini-fab class="bg-primary text-white" aria-label="Example icon button with a delete icon"
+            <button mat-mini-fab class="bg-primary text-white" [attr.aria-label]="'product_picker.show_filters' | translate"
               (click)="mailnav.toggle()">
               <i-tabler class="icon-18 d-flex" name="menu"></i-tabler>
             </button>
@@ -77,9 +73,9 @@
                   searchBar: isMobileView
                 }">
                 <mat-icon matPrefix>search</mat-icon>
-                <input matInput placeholder="Search Product" [(ngModel)]="searchText" (ngModelChange)="searchProducts()" />
+                <input matInput [placeholder]="'product_picker.search' | translate" [(ngModel)]="searchText" (ngModelChange)="searchProducts()" />
                 @if(searchText){
-                <button matSuffix mat-icon-button aria-label="Clear" (click)="getProductList()">
+                <button matSuffix mat-icon-button [attr.aria-label]="'product_picker.clear' | translate" (click)="getProductList()">
                   <mat-icon>close</mat-icon>
                 </button>
                 }
@@ -112,8 +108,8 @@
 
                   <div class="d-flex align-items-center justify-content-between">
                     <div class="d-flex align-items-center">
-                      <h6 class="f-s-16 f-w-600">${{ productcard.price }}</h6>
-                      <span class="f-s-14 m-l-8 text-decoration-line-through">${{ productcard.price }}</span>
+                      <h6 class="f-s-16 f-w-600">{{ productcard.price }} {{ 'dashboard.currency' | translate }}</h6>
+                      <span class="f-s-14 m-l-8 text-decoration-line-through">{{ productcard.price }} {{ 'dashboard.currency' | translate }}</span>
                     </div>
                     <div class="d-flex align-items-center gap-1">
                       @if(productcard.rating !== undefined){
@@ -131,12 +127,12 @@
             }@empty {
             <div class="col-12 text-center p-4 m-t-30">
               <img src="assets/images/products/empty-products.png" class="mx-auto mt-5" width="200" height="200" />
-              <div class="f-s-48 f-w-600">There is no Product</div>
+              <div class="f-s-48 f-w-600">{{ 'product_picker.empty' | translate }}</div>
               <div class="f-s-14 f-w-500">
-                The Product you are searching is no longer available.
+                {{ 'product_picker.empty_hint' | translate }}
               </div>
               <button mat-flat-button (click)="getDefaultProductList()" class="m-t-10">
-                Try Again
+                {{ 'product_picker.try_again' | translate }}
               </button>
             </div>
             }
