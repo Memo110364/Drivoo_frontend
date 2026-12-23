@@ -36,6 +36,7 @@ export class InvoiceDetailsComponent implements OnInit {
   //items is array of invoice items group by service_name
   items=signal<{service_name:string,rows:InvoiceItem[]}[]>([]) 
   isExporting =signal<boolean>(false);
+  isOpeningDocument = signal<boolean>(false);
 
   ngOnInit(): void {
     this.walletService.getInvoice(this.invoiceId).subscribe({
@@ -122,6 +123,32 @@ private writeCsv(invoice: InvoiceDetails): void {
     downloadCsv('invoice-'+invoice.data.invoice_number, header, body);
   }
 
+
+/** Opens the collection document in a new tab (fetched with the API token, so a plain link would not work). */
+openCollectionDocument() {
+  const tab = window.open('', '_blank');
+  this.isOpeningDocument.set(true);
+  this.walletService.getInvoiceCollectionDocument(this.invoiceId).subscribe({
+    next: (blob) => {
+      this.isOpeningDocument.set(false);
+      const url = URL.createObjectURL(blob);
+      if (tab) {
+        tab.location.href = url;
+      } else {
+        window.open(url, '_blank');
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    },
+    error: () => {
+      this.isOpeningDocument.set(false);
+      tab?.close();
+    },
+  });
+}
+
+formatCollectionDate(iso?: string) {
+  return iso ? new Date(iso).toLocaleString() : '';
+}
 
 parseFloat(value:string|number){
   return parseFloat(value.toString());

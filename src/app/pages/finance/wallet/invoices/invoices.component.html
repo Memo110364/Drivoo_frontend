@@ -40,6 +40,15 @@
                   <!-- · <span dir="ltr">{{ invoice.status }}</span> -->
                   · {{ formatDate(invoice.date) }}
                 </span>
+                <span class="f-s-12 d-block" [class.text-success]="invoice.collection?.collected" [class.text-muted]="!invoice.collection?.collected">
+                  @if (invoice.collection?.collected) {
+                    {{ 'wallet.invoice.collection.collected' | translate }}
+                    · {{ 'wallet.invoice.collection.methods.' + invoice.collection?.method | translate }}
+                    · {{ 'wallet.invoice.collection.reference' | translate }}: <bdi>{{ invoice.collection?.reference }}</bdi>
+                  } @else {
+                    {{ 'wallet.invoice.collection.not_collected' | translate }}
+                  }
+                </span>
               </div>
             </div>
 

@@ -55,12 +55,23 @@ export interface InvoicesPage {
   total: number;
   data: [];
 }
+/** Whether an invoice was collected, how, and its reference number. */
+export interface InvoiceCollectionSummary {
+  collected: boolean;
+  /** `cash`, `bank_transfer`, `cheque`, `balance`, `e_wallet` or `instapay`. */
+  method?: string;
+  /** Receipt, transfer, cheque, withdrawal request or InstaPay reference number. */
+  reference?: string;
+  collected_at?: string;
+  has_document?: boolean;
+}
 export interface InvoiceEntry{
   id: string;
   date: string;
   status: string;
   amount: number;
   invoice_number: string;
+  collection?: InvoiceCollectionSummary;
 }
 export interface InvoiceDetails{
   status:number,
@@ -72,6 +83,7 @@ export interface InvoiceDetails{
     invoice_number: string;
   items:InvoiceItem[];
   additional_charges:InvoiceAdditionalsItem[];
+  collection?: InvoiceCollectionSummary;
   }
 }
 export interface InvoiceItem{
@@ -302,6 +314,10 @@ export class WalletService extends BaseService {
   }
   getInvoice(id: string): Observable<InvoiceDetails> {
     return this.http.get<InvoiceDetails>(`${this.baseUrl}financial/invoices/details/${id}`);
+  }
+  /** The collection document (image or PDF) of one of the user's invoices. */
+  getInvoiceCollectionDocument(id: string): Observable<Blob> {
+    return this.http.get(`${this.baseUrl}financial/invoices/collection-document/${id}`, { responseType: 'blob' });
   }
   getPaymentMethods(): Observable<{ data: PaymentMethod[] }> {
     return this.http.get<{ data: PaymentMethod[] }>(`${this.baseUrl}financial/payment-methods`);

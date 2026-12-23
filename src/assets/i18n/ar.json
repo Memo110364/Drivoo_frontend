@@ -213,6 +213,12 @@
     }
   },
   "finance": {
+    "invoices": {
+      "dialog": {
+        "addTitle": "تفاصيل الفاتورة",
+        "error": "تعذر تحميل تفاصيل الفاتورة."
+      }
+    },
     "total_cost": "التكلفة الإجمالية",
     "total_order": "إجمالي الطلب"
   },
@@ -222,6 +228,9 @@
     "confirm": "تأكيد",
     "export_excel": "تصدير",
     "invoice": {
+      "items_count": "العدد",
+      "cost": "التكلفة",
+      "additionals": "رسوم إضافية",
       "service_name": "اسم الخدمة",
       "empty": "لا يوجد فواتير.",
       "title": "الفواتير",
@@ -250,6 +259,23 @@
         "paid": "مدفوعة",
         "cancelled": "تم الإلغاء",
         "pending": "قيد الانتظار"
+      },
+      "collection": {
+        "title": "التحصيل",
+        "collected": "محصّلة",
+        "not_collected": "غير محصّلة",
+        "method": "طريقة التحصيل",
+        "reference": "المرجع",
+        "date": "تاريخ التحصيل",
+        "document": "عرض المستند",
+        "methods": {
+          "cash": "كاش",
+          "bank_transfer": "تحويل بنكي",
+          "cheque": "شيك",
+          "balance": "خصم من الرصيد",
+          "e_wallet": "محفظة إلكترونية",
+          "instapay": "إنستاباي"
+        }
       }
     },
     "balance": {

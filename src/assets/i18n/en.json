@@ -213,6 +213,12 @@
     }
   },
   "finance": {
+    "invoices": {
+      "dialog": {
+        "addTitle": "Invoice details",
+        "error": "Could not load the invoice details."
+      }
+    },
     "total_cost": "Total Cost",
     "total_order": "Total Order"
   },
@@ -222,6 +228,9 @@
     "confirm": "Confirm",
     "export_excel": "Export",
     "invoice": {
+      "items_count": "Count",
+      "cost": "Cost",
+      "additionals": "Additional charges",
       "service_name": "Service Name",
       "empty": "No invoices yet.",
       "title": "Invoices",
@@ -243,6 +252,23 @@
         "paid": "Paid",
         "cancelled": "Cancelled",
         "pending": "Pending"
+      },
+      "collection": {
+        "title": "Collection",
+        "collected": "Collected",
+        "not_collected": "Not collected",
+        "method": "Method",
+        "reference": "Reference",
+        "date": "Collected at",
+        "document": "View document",
+        "methods": {
+          "cash": "Cash",
+          "bank_transfer": "Bank transfer",
+          "cheque": "Cheque",
+          "balance": "Deducted from balance",
+          "e_wallet": "E-wallet",
+          "instapay": "InstaPay"
+        }
       }
     },
     "balance": {

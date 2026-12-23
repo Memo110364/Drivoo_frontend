@@ -30,7 +30,7 @@
         "finance.invoices.dialog.addTitle" | translate
       }}</mat-card-title>
       <mat-card-subtitle>
-        <span> {{ "Invoice Number" }} </span>
+        <span>{{ "wallet.invoice.invoice_number" | translate }}: <bdi>{{ invoiceDetails().data.invoice_number }}</bdi></span>
     </mat-card-subtitle>
       </div>
     <button mat-stroked-button (click)="exportExcel()" [disabled]="isExporting()" color="primary">{{ "wallet.export_excel" | translate }}</button>
@@ -59,7 +59,7 @@
       </ng-container>
       <ng-container matColumnDef="count">
         <th mat-header-cell *matHeaderCellDef sticky class="f-w-600 mat-subtitle-1 f-s-14">
-            Count
+            {{ "wallet.invoice.items_count" | translate }}
         </th>
         <td mat-cell *matCellDef="let element">
           <div class="d-flex align-items-center">
@@ -71,7 +71,7 @@
       </ng-container>
       <ng-container matColumnDef="cost">
         <th mat-header-cell *matHeaderCellDef sticky class="f-w-600 mat-subtitle-1 f-s-14">
-            Cost
+            {{ "wallet.invoice.cost" | translate }}
         </th>
         <td mat-cell *matCellDef="let element">
           <div class="d-flex align-items-center">
@@ -84,7 +84,7 @@
          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
   <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
-    <h4 class="f-w-600 m-t-16">Additionals</h4>
+    <h4 class="f-w-600 m-t-16">{{ "wallet.invoice.additionals" | translate }}</h4>
       <!-- </div>
 
       <div class="table-responsive b-t-1 p-1"> -->
@@ -110,7 +110,7 @@
       
       <ng-container matColumnDef="cost">
         <th mat-header-cell *matHeaderCellDef sticky class="f-w-600 mat-subtitle-1 f-s-14">
-            Cost
+            {{ "wallet.invoice.cost" | translate }}
         </th>
         <td mat-cell *matCellDef="let element">
           <div class="d-flex align-items-center">
@@ -126,9 +126,43 @@
         </div>
     </mat-card-content>
     <mat-card-footer>
-      <div class="total-card p-12 rounded m-b-16">
-        {{ "finance.total_cost" | translate }}
-        <span>{{ invoiceDetails().data.amount }}</span>
+      @let collection = invoiceDetails().data.collection;
+      <div class="footer-row">
+      <div class="collection-card rounded" [class.collected]="collection?.collected">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-8">
+          <span class="f-w-600">{{ "wallet.invoice.collection.title" | translate }}</span>
+          <span class="collection-pill f-s-12 f-w-600">
+            {{ (collection?.collected ? "wallet.invoice.collection.collected" : "wallet.invoice.collection.not_collected") | translate }}
+          </span>
+        </div>
+        @if (collection?.collected) {
+          <div class="collection-grid m-t-8">
+            <div>
+              <span class="f-s-12 text-muted d-block">{{ "wallet.invoice.collection.method" | translate }}</span>
+              <span>{{ "wallet.invoice.collection.methods." + collection?.method | translate }}</span>
+            </div>
+            <div>
+              <span class="f-s-12 text-muted d-block">{{ "wallet.invoice.collection.reference" | translate }}</span>
+              <bdi class="f-w-600">{{ collection?.reference }}</bdi>
+            </div>
+            <div>
+              <span class="f-s-12 text-muted d-block">{{ "wallet.invoice.collection.date" | translate }}</span>
+              <span dir="ltr">{{ formatCollectionDate(collection?.collected_at) }}</span>
+            </div>
+            @if (collection?.has_document) {
+              <div>
+                <button mat-stroked-button color="primary" (click)="openCollectionDocument()" [disabled]="isOpeningDocument()">
+                  {{ "wallet.invoice.collection.document" | translate }}
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <div class="total-card rounded">
+        <span class="f-s-12 text-muted">{{ "finance.total_cost" | translate }}</span>
+        <span class="f-s-18 f-w-600">{{ invoiceDetails().data.amount }}</span>
+      </div>
       </div>
     </mat-card-footer>
   }
